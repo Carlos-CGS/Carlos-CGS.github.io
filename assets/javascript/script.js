@@ -912,9 +912,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 })();
 
-// ===== Game cards 3D tilt =====
-
-// ===== Game cards 3D tilt =====
+// ===== Inclinação 3D dos cards de jogos e do cartão holográfico da capa (desktop) =====
 (function () {
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Detecta mobile (tela até 900px ou touch)
@@ -922,9 +920,12 @@ document.addEventListener('DOMContentLoaded', function () {
   if (reduceMotion || isMobile) return;
 
   document.addEventListener('DOMContentLoaded', function () {
-    const cards = Array.from(document.querySelectorAll('.meus_jogos_container__jogo'));
+    const cards = Array.from(document.querySelectorAll('.meus_jogos_container__jogo, #home .hero-visual-card'));
     cards.forEach(function (card) {
       function onMove(event) {
+        // o cartão da capa não tem transição no CSS (ela atrapalharia a entrada animada pelo GSAP):
+        // liga só quando o mouse chega nele, para a inclinação e a volta ficarem suaves
+        if (card.classList.contains('hero-visual-card')) card.style.transition = 'transform 0.22s ease';
         const rect = card.getBoundingClientRect();
         const x = (event.clientX - rect.left) / rect.width;
         const y = (event.clientY - rect.top) / rect.height;

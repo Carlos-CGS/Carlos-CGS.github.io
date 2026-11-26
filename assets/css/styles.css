@@ -8314,6 +8314,11 @@ html.theme-fading *::after {
 @media (min-width: 901px) {
   #home .hero-visual-card {
     animation: cgs-card-float 7s ease-in-out 3s infinite;
+    /* inclinação 3D com o mouse (script.js, como nos cards de jogos): o cartão passa a receber
+       o mouse só no desktop, onde não fica em cima de nenhum link ou botão */
+    pointer-events: auto;
+    -webkit-user-drag: none;
+    user-select: none;
   }
 }
 

@@ -12,7 +12,7 @@ cursos e certificações, além do CodeVerse, minha série de artigos e projetos
 | [Home](https://carlos-cgs.github.io/) | Apresentação, sobre mim, tecnologias, jogos e projetos com vídeos de demonstração |
 | [CodeVerse](https://carlos-cgs.github.io/codeverse.html) | CodeVerse.edu (jogos educativos gratuitos para crianças do 1º ao 6º ano), CodeVerse Python 2025 e CodeVerse 2026 |
 | [Cursos e Certificações](https://carlos-cgs.github.io/cursos.html) | Badges, bootcamps e lista de cursos com filtros por nome, ano, tipo e linguagem |
-| Jogos | [Memória Tech](https://carlos-cgs.github.io/games/MemoriaTech-Game/), [Galinha Feliz](https://carlos-cgs.github.io/games/GalinhaFeliz-Game/), [Genius Game](https://carlos-cgs.github.io/games/GeniusGame/) e [Número Secreto](https://carlos-cgs.github.io/games/JogoNumeroSecreto/) |
+| Jogos | [Memória Tech](https://carlos-cgs.github.io/games/MemoriaTech-Game/), [Galinha Feliz](https://carlos-cgs.github.io/games/GalinhaFeliz-Game/), [Genius Game](https://carlos-cgs.github.io/games/GeniusGame/) e [Valentina e Tayná](https://game-retro-2026.vercel.app) |
 
 ## Destaques
 
