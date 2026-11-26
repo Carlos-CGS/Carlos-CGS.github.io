@@ -1,6 +1,8 @@
 function scrollToTop() {
-  document.body.scrollTop = 0;
-  document.documentElement.scrollTop = 0;
+  // Não usar document.body.scrollTop = 0: o body tem overflow-x: hidden (vira área de rolagem) e
+  // isso fazia o GSAP parar de acompanhar a rolagem, deixando a capa deslocada ao chegar no topo.
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: reduce ? 'instant' : 'smooth' });
 }
 
 function checkScrollPosition() {
