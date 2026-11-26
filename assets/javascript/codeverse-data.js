@@ -25,7 +25,7 @@ window.CGS_CODEVERSE = {
       imageAlt: 'Selo de indicação do CodeVerse Python 2025 ao DIO Awards 2025',
       title: 'Indicado ao DIO Awards 2025',
       text: "O CodeVerse Python 2025 foi indicado ao DIO Awards 2025, o maior prêmio da comunidade tech da América Latina, nas categorias Best Tech Project e Best Community Influencer.",
-      repoUrl: 'https://github.com/Carlos-CGS/Projeto-J.A.R.V.I.S.',
+      repoUrl: 'https://github.com/Carlos-CGS/CodeVerse-Python2025/blob/main/J.A.R.V.I.S.py',
       repoLabel: 'Repositório oficial no GitHub'
     },
     codeSample: {
@@ -157,7 +157,8 @@ window.CGS_CODEVERSE = {
       { number: 19, date: "21/09/2026", title: "🧠 Refatorando o algoritmo mental: o que o TikTok e o nosso cérebro têm em comum?", tag: 'Artigo', link: "https://lnkd.in/p/dXrurnqD", video: "", cover: "https://raw.githubusercontent.com/Carlos-CGS/CodeVerse2026/main/capas/capa19.png", project: "", tecnologias: [] },
       { number: 20, date: "05/10/2026", title: "🐾 MeuPet: criando um sistema de gestão veterinária com IA, Supabase e Render", tag: 'Artigo', link: "https://lnkd.in/p/dX3b-VJB", video: "https://lnkd.in/p/dw-R7yZq", cover: "https://raw.githubusercontent.com/Carlos-CGS/CodeVerse2026/main/capas/capa20.png", project: "MeuPet", tecnologias: ['Supabase', 'Render'] },
       { number: 21, date: "19/10/2026", title: "🧠 SaaS, Multitenant e PWA na prática: o que aprendi criando o IntegraPsi", tag: 'Artigo', link: "https://lnkd.in/p/dYXGN9bZ", video: "https://lnkd.in/p/drHF7s7B", cover: "https://raw.githubusercontent.com/Carlos-CGS/CodeVerse2026/main/capas/capa21.png", project: "IntegraPsi", tecnologias: ['PWA'] },
-      { number: 22, date: "02/11/2026", title: "CODEVERSE 2026", tag: '', link: "", video: "", cover: "https://raw.githubusercontent.com/Carlos-CGS/CodeVerse2026/main/capas/capa22.png", project: "", tecnologias: [], comingSoon: true }
+      // Card 22 escondido até ter capa (capa22.png ainda não existe no GitHub) e link: é só descomentar.
+      // { number: 22, date: "02/11/2026", title: "CODEVERSE 2026", tag: '', link: "", video: "", cover: "https://raw.githubusercontent.com/Carlos-CGS/CodeVerse2026/main/capas/capa22.png", project: "", tecnologias: [], comingSoon: true }
     ]
   }
 };

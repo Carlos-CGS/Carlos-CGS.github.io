@@ -93,6 +93,8 @@ const CGS_INTERACTION_PRESET = (function () {
     finished = true;
     intro.classList.add('is-hidden');
     document.body.classList.remove('trailer-lock');
+    // a entrada da capa (GSAP) espera este aviso para não acontecer escondida atrás da intro
+    document.dispatchEvent(new Event('cgs:intro-closed'));
     try {
       localStorage.setItem(INTRO_SEEN_KEY, 'true');
     } catch (e) {}
@@ -141,7 +143,7 @@ window.addEventListener(
     const meusJogos = document.getElementById('meus_jogos');
     if (meusJogos) {
       meusJogos.style.backgroundImage =
-        theme === 'light' ? 'url("./assets/images/codigosClean.jpg")' : 'url("./assets/images/codigos.jpeg")';
+        theme === 'light' ? 'url("./assets/images/codigosClean.jpg")' : 'url("./assets/images/codigos.webp")';
     }
   }
 
@@ -155,9 +157,19 @@ window.addEventListener(
     return prefersDark ? 'dark' : 'light';
   }
 
+  let themeFadeTimer = 0;
   function toggleTheme() {
-    const current = document.documentElement.getAttribute('data-theme') || 'dark';
+    const root = document.documentElement;
+    const current = root.getAttribute('data-theme') || 'dark';
     const next = current === 'dark' ? 'light' : 'dark';
+    // cores com transição só durante a troca (nunca no carregamento da página)
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root.classList.add('theme-fading');
+      window.clearTimeout(themeFadeTimer);
+      themeFadeTimer = window.setTimeout(function () {
+        root.classList.remove('theme-fading');
+      }, 350);
+    }
     applyTheme(next);
   }
 
@@ -270,6 +282,78 @@ document.addEventListener('DOMContentLoaded', function () {
       menuToggle.setAttribute('aria-expanded', 'false');
     }
   });
+
+  // Esc fecha o menu e devolve o foco ao botão
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape' || !menuItems.classList.contains('active')) return;
+    menuToggle.classList.remove('active');
+    menuItems.classList.remove('active');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.focus();
+  });
+})();
+
+// ===== AOS (revelação ao rolar): uma vez só, curta; sem a biblioteca o conteúdo fica visível =====
+(function () {
+  document.addEventListener('DOMContentLoaded', function () {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!window.AOS) {
+      document.querySelectorAll('[data-aos]').forEach(function (el) {
+        el.removeAttribute('data-aos');
+      });
+      return;
+    }
+    window.AOS.init({ once: true, duration: 600, easing: 'ease-out-cubic', offset: 40, disable: reduce });
+    window.addEventListener('load', function () {
+      window.AOS.refresh();
+    });
+  });
+})();
+
+// ===== Revelação de grupos de cards ao rolar (os que não usam AOS/GSAP) =====
+// Só esconde o que ainda está abaixo da tela; sem JS ou sem IntersectionObserver tudo fica visível.
+(function () {
+  const SELECTOR = '#sobre .about-block, #sobre .stat-item, #certificados .column, .cve-card, .cve-shot, .cve-cta, .codeverse-card';
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const observer = new IntersectionObserver(
+    function (entries) {
+      const visible = entries.filter(function (entry) {
+        return entry.isIntersecting;
+      });
+      // os que entram juntos aparecem em sequência, com intervalo curto
+      visible.forEach(function (entry, i) {
+        const el = entry.target;
+        observer.unobserve(el);
+        el.style.setProperty('--reveal-delay', Math.min(i, 5) * 70 + 'ms');
+        el.classList.remove('reveal-pending');
+        el.classList.add('reveal-in');
+        el.addEventListener(
+          'animationend',
+          function () {
+            el.classList.remove('reveal-in');
+            el.style.removeProperty('--reveal-delay');
+          },
+          { once: true }
+        );
+      });
+    },
+    { rootMargin: '0px 0px -8% 0px' }
+  );
+
+  document.addEventListener('DOMContentLoaded', function () {
+    // depois dos outros scripts da página montarem os cards
+    window.setTimeout(function () {
+      document.querySelectorAll(SELECTOR).forEach(function (el) {
+        if (el.parentElement.closest('[data-aos]')) return;
+        const rect = el.getBoundingClientRect();
+        if (!rect.height || rect.top < window.innerHeight) return;
+        el.classList.add('reveal-pending');
+        observer.observe(el);
+      });
+    }, 0);
+  });
 })();
 
 // ===== Hero polish: typewriter + availability + glitch =====
@@ -296,13 +380,6 @@ document.addEventListener('DOMContentLoaded', function () {
   document.addEventListener('DOMContentLoaded', function () {
     const subtitle = document.querySelector('.hero-subtitle');
     const heroTitle = document.querySelector('.hero-title');
-
-    if (subtitle) {
-      const badge = document.createElement('span');
-      badge.className = 'hero-availability';
-      badge.textContent = 'Disponível para projetos';
-      subtitle.insertAdjacentElement('afterend', badge);
-    }
 
     if (heroTitle) {
       heroTitle.classList.add('glitch-ready');
@@ -349,7 +426,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const startTs = performance.now();
 
             function step(now) {
-              const progress = Math.min((now - startTs) / duration, 1);
+              const progress = Math.min(Math.max((now - startTs) / duration, 0), 1); // o 1º quadro pode vir antes de startTs: sem o max, os números ficavam negativos
               const eased = 1 - Math.pow(1 - progress, 3);
               const current = Math.round(target * eased);
               el.textContent = String(current) + suffix;
@@ -492,17 +569,31 @@ document.addEventListener('DOMContentLoaded', function () {
       track.appendChild(item);
     });
 
-    items.forEach(function (item) {
-      const clone = item.cloneNode(true);
-      clone.classList.add('is-ribbon-clone');
-      clone.setAttribute('aria-hidden', 'true');
-      clone.setAttribute('tabindex', '-1');
-      track.appendChild(clone);
-    });
+    function appendClones() {
+      items.forEach(function (item) {
+        const clone = item.cloneNode(true);
+        clone.classList.add('is-ribbon-clone');
+        clone.setAttribute('aria-hidden', 'true');
+        clone.setAttribute('tabindex', '-1');
+        track.appendChild(clone);
+      });
+    }
+
+    appendClones();
 
     ribbon.textContent = '';
     ribbon.appendChild(track);
     ribbon.dataset.ribbonReady = 'true';
+
+    // Em telas largas a faixa fica maior que um conjunto de logos e sobraria um buraco no fim de
+    // cada volta: com 4 conjuntos (a animação anda 50% = 2 conjuntos) e o dobro do tempo, a
+    // velocidade continua a mesma e o ciclo fecha sem buraco.
+    if (!reduceMotion && track.scrollWidth / 2 < ribbon.clientWidth) {
+      appendClones();
+      appendClones();
+      const duration = parseFloat(window.getComputedStyle(track).animationDuration) || 52;
+      track.style.animationDuration = duration * 2 + 's';
+    }
 
     if (reduceMotion) {
       track.style.animation = 'none';
@@ -762,7 +853,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const cards = Array.from(document.querySelectorAll('#projetos .video-text-container'));
 
     cards.forEach(function (card) {
-      const titleEl = card.querySelector('b');
+      const titleEl = card.querySelector('.project-name, b');
       const paragraph = card.querySelector('p');
       if (!titleEl || !paragraph) return;
 
@@ -916,7 +1007,6 @@ document.addEventListener('DOMContentLoaded', function () {
   const cardRevealStart = isMobile ? 'top 86%' : 'top 78%';
   const videoRevealStart = isMobile ? 'top 90%' : 'top 84%';
   const parallaxFromSize = isMobile ? '106%' : '116%';
-  const parallaxScrub = isMobile ? 0.7 : 1.2;
   const layerBackShift = isMobile ? 15 : 22;
   const layerMidShift = isMobile ? 23 : 34;
   const heroContentShift = isMobile ? 17 : 26;
@@ -965,12 +1055,25 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const introTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
   introTl
-    .from('.cinematic-layer-back', { scale: 1.08, opacity: 0, duration: 1.4 })
-    .from('.logo', { y: 50, opacity: 0, duration: 0.9 }, '-=1.0')
-    .from('.hero-title .split-char', { y: 45, opacity: 0, duration: 0.65, stagger: 0.03 }, '-=0.55')
-    .from('.hero-subtitle', { y: 25, opacity: 0, duration: 0.65 }, '-=0.45')
-    .from('.social-icons a', { y: 18, opacity: 0, stagger: 0.1, duration: 0.45 }, '-=0.3')
-    .from('.scroll-cue', { y: 10, opacity: 0, duration: 0.35 }, '-=0.2');
+    .from('.cinematic-layer-back', { scale: 1.08, opacity: 0, duration: 1.4 }, 0)
+    // Foto e cartão da capa entram separados; clearProps evita que o transform fique preso e
+    // "agrupe" as camadas (a mesa precisa passar entre a foto e o cartão).
+    // Tempos absolutos: tudo da capa visível em ~1,7s (os itens ficam clicáveis desde o início).
+    .from('.hero-visual-photo, .hero-visual-card, .hero-notebook', { y: 30, opacity: 0, duration: 0.8, stagger: 0.08, clearProps: 'transform,opacity' }, 0.3)
+    .from('.hero-title .split-char', { y: 40, opacity: 0, duration: 0.6, stagger: 0.03 }, 0.4)
+    .from('.hero-subtitle', { y: 16, opacity: 0, duration: 0.5 }, 0.75)
+    .from('.hero-value', { y: 16, opacity: 0, duration: 0.5, clearProps: 'transform,opacity' }, 0.9)
+    .from('.hero-actions .hero-btn', { y: 14, opacity: 0, duration: 0.45, stagger: 0.08, clearProps: 'transform,opacity' }, 1.05)
+    .from('.social-icons a', { y: 14, opacity: 0, stagger: 0.08, duration: 0.4, clearProps: 'transform,opacity' }, 1.2)
+    .from('.scroll-cue', { y: 10, opacity: 0, duration: 0.35 }, 1.4);
+
+  // Na primeira visita a intro cobre a capa: a entrada só começa quando ela fecha
+  if (body.classList.contains('trailer-lock')) {
+    introTl.pause();
+    document.addEventListener('cgs:intro-closed', function () {
+      introTl.play();
+    }, { once: true });
+  }
 
   panels.forEach(function (panel, index) {
     const panelContent = panel.querySelectorAll(':scope > *:not(.panel-wipe)');
@@ -1000,7 +1103,7 @@ document.addEventListener('DOMContentLoaded', function () {
           scrollTrigger: {
             trigger: panel,
             start: panelRevealStart,
-            toggleActions: 'play none none reverse'
+            toggleActions: 'play none none none'
           }
         }
       );
@@ -1026,7 +1129,7 @@ document.addEventListener('DOMContentLoaded', function () {
         scrollTrigger: {
           trigger: panel,
           start: 'top 85%',
-          toggleActions: 'play none none reverse'
+          toggleActions: 'play none none none'
         }
       }
     );
@@ -1059,6 +1162,8 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
+  // Parallax da capa com scrub: true (sem suavização): com atraso, ao voltar do fim da página
+  // a capa chegava ao topo ainda deslocada e só se ajeitava ~1,5s depois.
   gsap.to(root, {
     '--hero-pulse': 0.55,
     ease: 'none',
@@ -1066,7 +1171,7 @@ document.addEventListener('DOMContentLoaded', function () {
       trigger: hero,
       start: 'top top',
       end: 'bottom top',
-      scrub: 1
+      scrub: true
     }
   });
 
@@ -1077,7 +1182,7 @@ document.addEventListener('DOMContentLoaded', function () {
       trigger: hero,
       start: 'top top',
       end: 'bottom top',
-      scrub: 1.2
+      scrub: true
     }
   });
 
@@ -1088,7 +1193,7 @@ document.addEventListener('DOMContentLoaded', function () {
       trigger: hero,
       start: 'top top',
       end: 'bottom top',
-      scrub: 1.6
+      scrub: true
     }
   });
 
@@ -1101,7 +1206,7 @@ document.addEventListener('DOMContentLoaded', function () {
       trigger: hero,
       start: 'top top',
       end: 'bottom top',
-      scrub: 1.4
+      scrub: true
     }
   });
 
@@ -1112,7 +1217,7 @@ document.addEventListener('DOMContentLoaded', function () {
       trigger: hero,
       start: 'top top',
       end: 'bottom top',
-      scrub: 0.8
+      scrub: true
     }
   });
 
@@ -1123,26 +1228,9 @@ document.addEventListener('DOMContentLoaded', function () {
       trigger: hero,
       start: 'top top',
       end: 'bottom top',
-      scrub: 1.3
+      scrub: true
     }
   });
-
-  // Parallax na foto de perfil: desloca em velocidade propria, camada mais "proxima" da cena.
-  // Aplicado na <img> interna (nao no <figure>.logo), que ja tem a animacao floatY
-  // continua no mesmo transform e sobrescreveria o parallax do GSAP se fosse no mesmo elemento.
-  const heroLogo = document.querySelector('.banner .logo img');
-  if (heroLogo) {
-    gsap.to(heroLogo, {
-      yPercent: isMobile ? -11 : -16,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: hero,
-        start: 'top top',
-        end: 'bottom top',
-        scrub: 0.9
-      }
-    });
-  }
 
   // Eco sutil do parallax do hero em #sobre e #tech-content (ornamentos de baixa opacidade).
   gsap.utils.toArray('.panel-ornament').forEach(function (ornament) {
@@ -1155,7 +1243,7 @@ document.addEventListener('DOMContentLoaded', function () {
         trigger: panel,
         start: 'top bottom',
         end: 'bottom top',
-        scrub: 1.2
+        scrub: true
       }
     });
   });
@@ -1256,7 +1344,7 @@ document.addEventListener('DOMContentLoaded', function () {
           trigger: section,
           start: 'top bottom',
           end: 'bottom top',
-          scrub: parallaxScrub
+          scrub: true
         }
       }
     );

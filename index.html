@@ -11,21 +11,26 @@
   <meta name="keywords" content="desenvolvedor fullstack, python, c#, javascript, react, ciência de dados, portfolio desenvolvedor, projetos web, bootcamps DIO, chatgpt, ia generativa, inteligência artificial, github copilot, gemini">
   <meta name="author" content="Carlos Garcia">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://carlos-cgs.github.io/CGS/">
+  <link rel="canonical" href="https://carlos-cgs.github.io/">
   
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://carlos-cgs.github.io/CGS/">
+  <meta property="og:url" content="https://carlos-cgs.github.io/">
   <meta property="og:title" content="Carlos-CGS | Desenvolvedor FullStack & Ciência de Dados">
   <meta property="og:description" content="Portfólio com projetos em Python, C#, JavaScript e React, e IA (Copilot, Gemini, ChatGPT). Desenvolvedor FullStack apaixonado por tecnologia e inovação.">
-  <meta property="og:image" content="https://carlos-cgs.github.io/CGS/assets/images/profile.jpg">
-  
+  <meta property="og:image" content="https://carlos-cgs.github.io/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Carlos Garcia (Carlos-CGS) — Desenvolvedor Full Stack & Ciência de Dados">
+  <meta property="og:site_name" content="Carlos-CGS">
+  <meta property="og:locale" content="pt_BR">
+
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:url" content="https://carlos-cgs.github.io/CGS/">
+  <meta name="twitter:url" content="https://carlos-cgs.github.io/">
   <meta name="twitter:title" content="Carlos-CGS | Desenvolvedor FullStack">
   <meta name="twitter:description" content="Portfólio com projetos em Python, C#, JavaScript e React, e IA (Copilot, Gemini, ChatGPT).">
-  <meta name="twitter:image" content="https://carlos-cgs.github.io/CGS/assets/images/profile.jpg">
+  <meta name="twitter:image" content="https://carlos-cgs.github.io/assets/images/og-image.jpg">
   
   <!-- Preconnect for Performance -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,9 +43,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="assets/css/styles.css">
-  <link rel="shortcut icon" href="./assets/images/favicon1.png" type="image/x-icon">
+  <!-- Favicon (leão): é o ícone que o Google mostra ao lado do resultado (múltiplo de 48px) -->
+  <link rel="icon" href="assets/images/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="assets/images/favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="icon" href="assets/images/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <meta name="theme-color" content="#0d1117">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
-  <title>Carlos-CGS | Desenvolvedor FullStack & Ciência de Dados</title>
+  <noscript><style>[data-aos]{opacity:1!important;transform:none!important}</style></noscript>
+  <title>Carlos Garcia (Carlos-CGS) | Desenvolvedor Full Stack & Ciência de Dados</title>
 
   <!-- Dados estruturados (SEO) -->
   <script type="application/ld+json">
@@ -48,9 +59,13 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Carlos Garcia",
-    "alternateName": "Carlos-CGS",
-    "url": "https://carlos-cgs.github.io/CGS/",
-    "image": "https://carlos-cgs.github.io/CGS/assets/images/profile.jpg",
+    "alternateName": ["Carlos-CGS", "CGS"],
+    "url": "https://carlos-cgs.github.io/",
+    "image": "https://carlos-cgs.github.io/assets/images/profile.jpg",
+    "alumniOf": [
+      {"@type": "CollegeOrUniversity", "name": "Universidade Virtual do Estado de São Paulo (UNIVESP)"},
+      {"@type": "EducationalOrganization", "name": "Escola Técnica FAT"}
+    ],
     "jobTitle": "Desenvolvedor Full Stack",
     "description": "Desenvolvedor Full Stack, formado em Bacharelado em Tecnologia da Informação (UNIVESP), concluindo o Bacharelado em Ciência de Dados (UNIVESP) e com formação técnica em Desenvolvimento de Sistemas (FAT).",
     "knowsAbout": ["Python", "C#", ".NET", "JavaScript", "React", "SQL", "Ciência de Dados", "Inteligência Artificial"],
@@ -58,6 +73,16 @@
       "https://github.com/Carlos-CGS",
       "https://www.linkedin.com/in/carlos-cgs/"
     ]
+  }
+  </script>
+  <!-- Nome do site nos resultados do Google (em vez de "GitHub Pages") -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Carlos-CGS",
+    "alternateName": ["Carlos Garcia", "CGS"],
+    "url": "https://carlos-cgs.github.io/"
   }
   </script>
 </head>
@@ -95,6 +120,7 @@
           <span class="line"></span>
         </span>
       </button>
+      <a href="#home" class="nav-brand"><img class="nav-brand-logo" src="assets/images/logo.webp" width="32" height="32" alt="">Carlos-CGS</a>
       <ul class="navegacao" id="menu-items">
       <li>
         <a href="#home" class="navegacao_link active">Home</a>
@@ -119,132 +145,154 @@
         <span id="theme-label">🌙 Escuro</span>
       </button>
     </nav>
-    <div class="banner-content cinematic-content">
-      <figure class="logo">
-        <img src="assets/images/profile.jpg" title="Foto de perfil de Carlos Garcia" alt="Foto de perfil de Carlos Garcia">
-      </figure>
-      <h1 class="hero-title">Carlos-CGS</h1>
-      <p class="hero-subtitle">
-        Desenvolvedor Full Stack | Python, C#, PHP, JavaScript e IA aplicada
-      </p>
-      <p class="hero-value">
-        Construo produtos web e aplicações que aceleram resultados, com foco em performance, arquitetura limpa e entrega de valor real para negócios.
-      </p>
-      <div class="hero-social-row">
-        <div class="social-icons">
-          <a href="https://github.com/Carlos-CGS" target="_blank" rel="noopener noreferrer" class="social-icon">
-            <img src="assets/images/github.png" alt="GitHub">
-          </a>
-          <a href="https://www.linkedin.com/in/carlos-cgs/" target="_blank" rel="noopener noreferrer" class="social-icon">
-            <img src="assets/images/linkedin.png" alt="LinkedIn">
-          </a>
-          <a id="email-link" href="mailto:garcia.mar.mil@gmail.com?subject=Contato%20Portf%C3%B3lio&body=Ol%C3%A1%20Carlos,%20tudo%20bem?" class="social-icon">
-            <img src="assets/images/email.png" alt="Email">
-          </a>
+    <div class="banner-content cinematic-content hero-layout">
+      <!-- Palco da capa, de trás para frente: foto -> mesa -> cartão (camadas em styles.css, bloco "Capa v3") -->
+      <div class="hero-stage">
+        <img class="hero-visual-photo" src="assets/images/hero-cadeira.webp" width="760" height="1069" alt="Carlos Garcia sentado em uma cadeira de escritório, segurando o celular" fetchpriority="high">
+        <div class="hero-desk" aria-hidden="true">
+          <img src="assets/images/hero-mesa.webp" width="1920" height="151" alt="">
+        </div>
+        <img class="hero-visual-card" src="assets/images/hero-cartao-holo.webp" width="520" height="624" alt="" aria-hidden="true">
+        <img class="hero-notebook" src="assets/images/hero-notebook.webp" width="900" height="425" alt="" aria-hidden="true" loading="lazy">
+      </div>
+      <div class="hero-copy">
+        <h1 class="hero-title">Carlos-CGS</h1>
+        <p class="hero-subtitle">Desenvolvedor Full Stack</p>
+        <p class="hero-value">
+          Construo produtos web e aplicações que aceleram resultados, com foco em performance, arquitetura limpa e entrega de valor real para negócios.
+        </p>
+        <div class="hero-actions">
+          <a class="hero-btn hero-btn--primary" href="#projetos"><svg class="cgs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Ver projetos</a>
+          <a class="hero-btn hero-btn--ghost mailto-fallback-link" href="mailto:garcia.mar.mil@gmail.com?subject=Contato%20Portf%C3%B3lio&amp;body=Ol%C3%A1%20Carlos,%20tudo%20bem?"><svg class="cgs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Entre em contato</a>
+        </div>
+        <div class="hero-social-row">
+          <div class="social-icons">
+            <a href="https://github.com/Carlos-CGS" target="_blank" rel="noopener noreferrer" class="social-icon">
+              <img src="assets/images/github.png" alt="GitHub">
+            </a>
+            <a href="https://www.linkedin.com/in/carlos-cgs/" target="_blank" rel="noopener noreferrer" class="social-icon">
+              <img src="assets/images/linkedin.png" alt="LinkedIn">
+            </a>
+            <a id="email-link" href="mailto:garcia.mar.mil@gmail.com?subject=Contato%20Portf%C3%B3lio&body=Ol%C3%A1%20Carlos,%20tudo%20bem?" class="social-icon">
+              <img src="assets/images/email.png" alt="Email">
+            </a>
+          </div>
         </div>
       </div>
     </div>
     <a href="#sobre" class="scroll-cue" aria-label="Rolar para a próxima seção">
       <span></span>
     </a>
-    </div>
   </header>
   <main id="main-content">
     <!-- Seção Sobre Mim -->
-    <section id="sobre" class="section-spacing panel panel-story" data-panel="sobre" data-aos="fade-up" data-aos-duration="1000">
+    <section id="sobre" class="section-spacing panel panel-story" data-panel="sobre" data-aos="fade-up">
       <div class="panel-ornament panel-ornament-crystal" aria-hidden="true"></div>
       <div class="container-sobre">
         <h2>Sobre Mim</h2>
-        <div class="sobre-content">
-          <figure class="sobre-visual">
-            <img src="assets/images/carlos.png" alt="Carlos" class="sobre-photo">
+        <div class="about-card">
+          <figure class="about-photo">
+            <img src="assets/images/sobre-carlos.webp" width="163" height="506" loading="lazy" alt="Carlos Garcia, desenvolvedor Full Stack, de pé com os braços cruzados">
           </figure>
-          <div class="sobre-text">
-            <p>
-              Sou <strong>Desenvolvedor Full Stack</strong>, com <strong>Bacharelado em Tecnologia da Informação (UNIVESP)</strong>, concluindo o <strong>Bacharelado em Ciência de Dados (UNIVESP)</strong> e com formação técnica em <strong>Desenvolvimento de Sistemas (FAT)</strong>.
-              Hoje concentro minha energia em construir produtos digitais, automações e soluções escaláveis orientadas a impacto.
-            </p>
-            <p>
-              Meu portfólio é guiado por execução: projetos práticos com <strong>Python, C#, .NET, JavaScript, React e SQL</strong>, aplicando boas práticas,
-              integração ponta a ponta e <strong>IA aplicada</strong> ao longo de todo o fluxo de desenvolvimento. Aqui, cada projeto nasce com um objetivo claro, uma stack definida e um resultado mensurável.
-            </p>
-            <div class="stats">
-              <div class="stat-item">
-                <span class="stat-number">50+</span>
-                <span class="stat-label">Certificações</span>
+          <ul class="about-blocks" role="list">
+            <li class="about-block">
+              <span class="about-icon"><svg class="cgs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></span>
+              <div>
+                <h3>Desenvolvedor Full Stack</h3>
+                <p>Hoje concentro minha energia em construir produtos digitais, automações e soluções escaláveis orientadas a impacto.</p>
               </div>
-              <div class="stat-item">
-                <span class="stat-number">15+</span>
-                <span class="stat-label">Projetos</span>
+            </li>
+            <li class="about-block">
+              <span class="about-icon"><svg class="cgs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span>
+              <div>
+                <h3>Formação</h3>
+                <p><strong>Bacharelado em Tecnologia da Informação (UNIVESP)</strong>, concluindo o <strong>Bacharelado em Ciência de Dados (UNIVESP)</strong> e com formação técnica em <strong>Desenvolvimento de Sistemas (FAT)</strong>.</p>
               </div>
-              <div class="stat-item">
-                <span class="stat-number">3+</span>
-                <span class="stat-label">Formações</span>
+            </li>
+            <li class="about-block">
+              <span class="about-icon"><svg class="cgs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span>
+              <div>
+                <h3>Tecnologias</h3>
+                <p>Meu portfólio é guiado por execução: projetos práticos com <strong>Python, C#, .NET, JavaScript, React e SQL</strong>, aplicando boas práticas, integração ponta a ponta e <strong>IA aplicada</strong> ao longo de todo o fluxo de desenvolvimento. Aqui, cada projeto nasce com um objetivo claro, uma stack definida e um resultado mensurável.</p>
               </div>
-            </div>
+            </li>
+          </ul>
+        </div>
+        <div class="stats about-stats">
+          <div class="stat-item">
+            <span class="stat-number">50+</span>
+            <span class="stat-label">Certificações</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">15+</span>
+            <span class="stat-label">Projetos</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">3+</span>
+            <span class="stat-label">Formações</span>
           </div>
         </div>
       </div>
     </section>
     
-    <section id="tech-content" class="section-spacing panel panel-skills" data-panel="skills" data-aos="zoom-in" data-aos-duration="3000">
+    <section id="tech-content" class="section-spacing panel panel-skills" data-panel="skills" data-aos="zoom-in">
       <div class="panel-ornament panel-ornament-gold" aria-hidden="true"></div>
       <h2 class="mb-2">Principais Tecnologias</h2>
       <figure class="galeria_tech">
         <p class="mb-1">Linguagens de Programação</p>
-        <img src="https://hermes.dio.me/skills/21020ed4-299a-4e76-8cf2-86c38502b4b4.png" height="50px">
-        <img src="https://hermes.dio.me/skills/7c8b20c8-af95-4c24-87ae-be37695d1f0a.png" height="50px">
-        <img src="https://hermes.dio.me/skills/fcf8b10b-47bc-4f8c-a105-4e1c0ce3cde4.png" height="50px">
-        <img src="https://hermes.dio.me/skills/09cd9e23-7d8a-4782-8e5e-0dcb65d1b640.png" height="50px">
-        <img src="https://hermes.dio.me/skills/bb34a26f-52a7-4861-a6e3-39ade2145dcb.png" height="50px">
-        <img src="./assets/images/sql.svg" height="50px" alt="SQL">
-        <img src="./assets/images/php.png" height="50px" alt="PHP">
+        <img src="https://hermes.dio.me/skills/21020ed4-299a-4e76-8cf2-86c38502b4b4.png" height="50" alt="C#">
+        <img src="https://hermes.dio.me/skills/7c8b20c8-af95-4c24-87ae-be37695d1f0a.png" height="50" alt="Python">
+        <img src="https://hermes.dio.me/skills/fcf8b10b-47bc-4f8c-a105-4e1c0ce3cde4.png" height="50" alt="HTML5">
+        <img src="https://hermes.dio.me/skills/09cd9e23-7d8a-4782-8e5e-0dcb65d1b640.png" height="50" alt="CSS3">
+        <img src="https://hermes.dio.me/skills/bb34a26f-52a7-4861-a6e3-39ade2145dcb.png" height="50" alt="JavaScript">
+        <img src="./assets/images/sql.svg" height="50" alt="SQL">
+        <img src="./assets/images/php.png" height="50" alt="PHP">
 
         <p class="mt-2 mb-1">Frameworks</p>
-        <img src="https://img.shields.io/badge/framework-512BD4?style=for-the-badge&logo=.net&logoColor=white" height="30px">
-        <img src="https://img.shields.io/badge/Spring%20Boot-6DB33F.svg?style=for-the-badge&logo=Spring-Boot&logoColor=white" height="30px">
-        <img src="https://img.shields.io/badge/-React-61DAFB?style=for-the-badge&logo=react&logoColor=ffffff" height="30px">
+        <img src="https://img.shields.io/badge/framework-512BD4?style=for-the-badge&logo=.net&logoColor=white" height="30" alt=".NET">
+        <img src="https://img.shields.io/badge/Spring%20Boot-6DB33F.svg?style=for-the-badge&logo=Spring-Boot&logoColor=white" height="30" alt="Spring Boot">
+        <img src="https://img.shields.io/badge/-React-61DAFB?style=for-the-badge&logo=react&logoColor=ffffff" height="30" alt="React">
 
         <p class="mt-2 mb-1">Outras Tecnologias</p>
-        <img src="./assets/images/github1.png" height="38px" alt="GitHub">
-        <img src="./assets/images/git.png" height="25px" alt="Git">
-        <img src="./assets/images/markdown.png" height="35px" alt="Markdown">
-        <img src="./assets/images/gemini.png" height="35px" alt="Gemini">
-        <img src="./assets/images/copilot.png" height="35px" alt="GitHub Copilot">
-        <img src="./assets/images/chatGpt.png" height="35px" alt="ChatGPT">
-        <img src="./assets/images/claude.png" height="35px" alt="Claude">
+        <img src="./assets/images/github1.png" height="38" alt="GitHub">
+        <img src="./assets/images/git.png" height="25" alt="Git">
+        <img src="./assets/images/markdown.png" height="35" alt="Markdown">
+        <img src="./assets/images/gemini.png" height="35" alt="Gemini">
+        <img src="./assets/images/copilot.png" height="35" alt="GitHub Copilot">
+        <img src="./assets/images/chatGpt.png" height="35" alt="ChatGPT">
+        <img src="./assets/images/claude.png" height="35" alt="Claude">
         <br>
-        <img src="./assets/images/VSCode.png" height="30px" alt="VS Code">
-        <img src="./assets/images/visualStudio.png" height="30px" alt="Visual Studio">
-        <img src="./assets/images/windows.png" height="22px" alt="Windows">
+        <img src="./assets/images/VSCode.png" height="30" alt="VS Code">
+        <img src="./assets/images/visualStudio.png" height="30" alt="Visual Studio">
+        <img src="./assets/images/windows.png" height="22" alt="Windows">
         <br>
       </figure>
     </section>
     <section id="meus_jogos" class="panel panel-games" data-panel="games" data-parallax="0.32">
-      <div class="meus_jogos__container" data-aos="fade-up" data-aos-duration="1000">
+      <div class="meus_jogos__container" data-aos="fade-up">
         <article class="meus_jogos_container__jogo">
           <h2>Memoria Tech</h2>
-          <a href="./games/MemoriaTech-Game/index.html"><img src="./assets/images/jogoMemoria.png" alt="Jogo da Memória - Teste sua memória com cartas tecnológicas"></a>
+          <a href="./games/MemoriaTech-Game/index.html"><img src="./assets/images/jogoMemoria.webp" width="800" height="400" loading="lazy" alt="Jogo da Memória - Teste sua memória com cartas tecnológicas"></a>
           <p>Jogo da memória produzido inicialmente em um bootcamp da DIO, com diversos upgrades, alterações e
             adaptações, tornando um game único.</p>
           <a class="link_game" href="./games/MemoriaTech-Game/index.html">Jogar</a>
         </article>
         <article class="meus_jogos_container__jogo">
           <h2>Galinha Feliz</h2>
-          <a href="./games/GalinhaFeliz-Game/index.html"><img src="./games/GalinhaFeliz-Game/src/imagem/galinhaFeliz.png" alt="Jogo Galinha Feliz - Clique na galinha para ganhar pontos"></a>
+          <a href="./games/GalinhaFeliz-Game/index.html"><img src="./assets/images/galinhaFeliz.webp" width="800" height="378" loading="lazy" alt="Jogo Galinha Feliz - Clique na galinha para ganhar pontos"></a>
           <p>Jogo da galinha feliz, onde o objetivo é clicar em cima da galinha e quando clicado, ela coloca ovos e
             atribui dez pontos ao jogador.</p>
           <a class="link_game" href="./games/GalinhaFeliz-Game/index.html">Jogar</a>
         </article>
         <article class="meus_jogos_container__jogo">
           <h2>Genius Game</h2>
-          <a href="./games/GeniusGame/index.html"><img src="./games/GeniusGame/assets/img/jogando-desktop.png" alt="Genius Game - Jogo de memória e reflexo"></a>
+          <a href="./games/GeniusGame/index.html"><img src="./assets/images/geniusGame.webp" width="800" height="368" loading="lazy" alt="Genius Game - Jogo de memória e reflexo"></a>
           <p>Um game de memória e reflexo, onde o jogador deve repetir sequências de cores e sons.</p>
           <a class="link_game" href="./games/GeniusGame/index.html">Jogar</a>
         </article>
         <article class="meus_jogos_container__jogo">
           <h2>Numero Secreto</h2>
-          <a href="./games/JogoNumeroSecreto/index.html"><img src="./assets/images/numeroSecreto.png" alt="Jogo Número Secreto - Adivinhe o número com dicas"></a>
+          <a href="./games/JogoNumeroSecreto/index.html"><img src="./assets/images/numeroSecreto.webp" width="800" height="372" loading="lazy" alt="Jogo Número Secreto - Adivinhe o número com dicas"></a>
           <p>Jogo para adivinhar o numero secreto! Através de tentativas, o jogo responde se o numero é maior ou menor.
             Utilizado leitura dos textos durante o jogo.</p>
           <a class="link_game" href="./games/JogoNumeroSecreto/index.html">Jogar</a>
@@ -254,207 +302,222 @@
     <section id="projetos" class="panel panel-projects" data-panel="projetos">
       <h2>Alguns&nbsp;Projetos <span class="project-title-break">Desenvolvidos</span></h2>
       <article class="video-text-container">
-        <div class="text-container2" data-aos="zoom-in-up" data-aos-duration="1000">
-          <p>
-            <b>UniGuardião — Plataforma de Treinamento Corporativo</b></br>
-            <br>
-            A UniGuardião é uma plataforma de treinamento corporativo que desenvolvi para centralizar a capacitação
-            e o acompanhamento dos colaboradores do Grupo Guardião. O sistema reúne trilhas de aprendizagem, cursos,
-            avaliações, certificados e indicadores de desempenho em um único ambiente. Além do desenvolvimento do
-            frontend e do backend, trabalhei na estrutura do banco de dados, nos diferentes perfis de acesso e na
-            experiência do usuário. O projeto nasceu de uma necessidade real da empresa e está evoluindo para uma
-            solução modular, preparada para atender também outras organizações.<br>
-            Site: <a href="https://www.uniguardiao.com.br" target="_blank" rel="noopener noreferrer">UniGuardião</a>
-          </p>
+        <div class="text-container2" data-aos="zoom-in-up">
+          <div class="project-copy">
+            <h3 class="project-name">UniGuardião — Plataforma de Treinamento Corporativo</h3>
+            <p>
+              A UniGuardião é uma plataforma de treinamento corporativo que desenvolvi para centralizar a capacitação
+              e o acompanhamento dos colaboradores do Grupo Guardião. O sistema reúne trilhas de aprendizagem, cursos,
+              avaliações, certificados e indicadores de desempenho em um único ambiente. Além do desenvolvimento do
+              frontend e do backend, trabalhei na estrutura do banco de dados, nos diferentes perfis de acesso e na
+              experiência do usuário. O projeto nasceu de uma necessidade real da empresa e está evoluindo para uma
+              solução modular, preparada para atender também outras organizações.<br>
+              Site: <a href="https://www.uniguardiao.com.br" target="_blank" rel="noopener noreferrer">UniGuardião</a>
+            </p>
+          </div>
         </div>
-        <video class="video" src="videos/UniGuardiao - frontend.mp4" title="UniGuardião — Plataforma de Treinamento Corporativo" autoplay muted loop controls loading="lazy" data-aos="fade-left" data-aos-duration="1000">
+        <video preload="none" playsinline poster="assets/images/posters/UniGuardiao - frontend.webp" aria-label="Demonstração em vídeo: UniGuardião — Plataforma de Treinamento Corporativo" class="video" src="videos/UniGuardiao - frontend.mp4" title="UniGuardião — Plataforma de Treinamento Corporativo" muted loop controls data-aos="fade-left">
           Seu navegador não suporta o elemento de vídeo.
         </video>
       </article>
       <article class="video-text-container">
-        <video class="video" src="videos/Site_Grupo_Guardiao.mp4" title="Site Grupo Guardião" autoplay muted loop controls loading="lazy" data-aos="fade-left" data-aos-duration="1000">
-          Seu navegador não suporta o elemento de vídeo.
-        </video>
-        <div class="text-container1" data-aos="zoom-in-up" data-aos-duration="1000">
-          <p>
-            <b>Site Grupo Guardião</b></br>
-            <br>
-            Esse foi o primeiro site que desenvolvi profissionalmente, e ele me ensinou algo muito importante:
-            desenvolver não é apenas saber codar. O maior desafio é entender o que o cliente realmente deseja e
-            transformar isso em algo que represente o negócio dele. Uma coisa é estudar programação — outra é
-            construir algo que será usado no mundo real.<br>
-            Site: <a href="https://www.grupoguardiao.net.br" target="_blank" rel="noopener noreferrer">Grupo Guardião</a>
-          </p>
-        </div>
-      </article>
-      <article class="video-text-container">
-        <div class="text-container2" data-aos="zoom-in-up" data-aos-duration="1000">
-          <p>
-            <b>WorldWar - Jogo Online Multiplayer</b></br>
-            <br>
-            WorldWar é um jogo online multiplayer de estratégia por cartas, com partidas em tempo real. 
-            Iniciei o projeto em 2017, quando estava entrando no mundo da programação, mas não cheguei a finalizá-lo. 
-            Retomei em janeiro de 2026 concluindo em 3 dias, com ajuda do GitHub Copilot. O jogo possui modo online e offline com 
-            IA e multiplayer com matchmaking e sincronização de turnos, além de autenticação segura, rankings persistentes e uma galeria completa de cartas.<br>
-            Site: <a href="https://worldwar.infinityfreeapp.com">https://worldwar.infinityfreeapp.com</a> - Repositório: <a href="https://github.com/Carlos-CGS/WorldWar" target="_blank" rel="noopener noreferrer">WorldWar</a>
-          </p>
-        </div>
-        <video class="video" src="videos/WorldWar1.mp4" title="WorldWar" autoplay muted loop controls loading="lazy" data-aos="fade-left" data-aos-duration="1000">
-          Seu navegador não suporta o elemento de vídeo.
-        </video>
-      </article>
-      <article class="video-text-container">
-        <video class="video" src="videos/MeuPet.mp4" title="MeuPet — Sistema de Gestão Veterinária" autoplay muted loop controls loading="lazy" data-aos="fade-right" data-aos-duration="1000">
-          Seu navegador não suporta o elemento de vídeo.
-        </video>
-        <div class="text-container1" data-aos="zoom-in-up" data-aos-duration="1000">
-          <p>
-            <b>MeuPet — Sistema de Gestão Veterinária</b></br>
-            <br>
-            Sistema web para clínicas veterinárias que cobre todo o fluxo de atendimento: cadastro de responsáveis
-            e pets, agenda por veterinário, prontuário com versionamento e trilha de auditoria, anexos e documentos
-            em PDF, cobranças, pagamentos, controle de caixa e relatórios em PDF e Excel. Desenvolvido com apoio de IA,
-            com banco PostgreSQL no Supabase e deploy no Render.<br>
-            Site: <a href="https://meupet-prjk.onrender.com/login" target="_blank" rel="noopener noreferrer">Acessar plataforma</a> -
-            Artigo: <a href="https://lnkd.in/p/dX3b-VJB" target="_blank" rel="noopener noreferrer">MeuPet no CodeVerse2026</a>
-          </p>
-        </div>
-      </article>
-      <article class="video-text-container">
-        <div class="text-container2" data-aos="zoom-in-up" data-aos-duration="1000">
-          <p>
-            <b>IntegraPsi — Plataforma SaaS para Psicólogos</b></br>
-            <br>
-            O IntegraPsi é uma plataforma SaaS que desenvolvi com arquitetura multitenant, em que cada cliente tem
-            seu próprio ambiente isolado dentro do mesmo sistema, e que funciona como PWA, podendo ser instalada
-            no celular ou no computador como um aplicativo. O projeto me fez colocar em prática conceitos de
-            isolamento de dados, escalabilidade e experiência mobile.<br>
-            Site: <a href="https://integrapsi-web.onrender.com/login.html" target="_blank" rel="noopener noreferrer">Acessar plataforma</a> -
-            Artigo: <a href="https://lnkd.in/p/dYXGN9bZ" target="_blank" rel="noopener noreferrer">IntegraPsi no CodeVerse2026</a>
-          </p>
-        </div>
-        <video class="video" src="videos/IntegraPsi.mp4" title="IntegraPsi — Plataforma SaaS para Psicólogos" autoplay muted loop controls loading="lazy" data-aos="fade-left" data-aos-duration="1000">
-          Seu navegador não suporta o elemento de vídeo.
-        </video>
-      </article>
-      <article class="video-text-container">
-        <video class="video" src="videos/Portaria_Digital_PI-III.mp4" title="Portaria Digital e Controle de Reservas (PI III - Univesp)" autoplay muted loop controls loading="lazy" data-aos="fade-right">
+        <video preload="none" playsinline poster="assets/images/posters/Site_Grupo_Guardiao.webp" aria-label="Demonstração em vídeo: Site Grupo Guardião" class="video" src="videos/Site_Grupo_Guardiao.mp4" title="Site Grupo Guardião" muted loop controls data-aos="fade-left">
           Seu navegador não suporta o elemento de vídeo.
         </video>
         <div class="text-container1" data-aos="zoom-in-up">
-          <p>
-            <b>Portaria Digital e Controle de Reservas (PI III — Univesp)</b></br>
-            <br>
-            Sistema desenvolvido para o Projeto Integrador III da Univesp: uma solução de Portaria Digital e Controle
-            de Reservas, com dashboard administrativo, cadastro de visitantes, encomendas, reservas de áreas comuns e
-            gerenciamento de moradores — tudo construído praticamente do zero. Trabalhei tanto a parte visual quanto
-            a lógica do sistema, organizando telas, banco de dados, estrutura administrativa e o fluxo de informações
-            entre os módulos, com bastante teste, correção e refatoração ao longo do processo.
-          </p>
-        </div>
-      </article>
-      <article class="video-text-container">
-        <div class="text-container2" data-aos="zoom-in-up" data-aos-duration="1000">
-          <p>
-            <b>AppGestão de Funcionários (PI II — Univesp)</b></br>
-            <br>
-            Sistema web completo desenvolvido para o PI II da Univesp, com backend em .NET 8 + ASP.NET Identity + JWT, 
-            banco SQL Server e frontend HTML/CSS/JavaScript. Inclui validação de CPF, busca avançada, painel de KPIs, relatórios por período/posto/tipo, 
-            trilha de ocorrências e geração de PDF individual com logotipo e histórico.<br>
-            Repositório: <a href="https://github.com/Carlos-CGS/AppGestaoFuncionarios_PI2_Univesp" target="_blank" rel="noopener noreferrer">AppGestaoFuncionarios</a>
-          </p>
-        </div>
-        <video class="video" src="videos/AppGestaoFuncionarios.mp4" title="AppGestaoFuncionarios" autoplay muted loop controls loading="lazy" data-aos="fade-left" data-aos-duration="1000">
-          Seu navegador não suporta o elemento de vídeo.
-        </video>
-      </article>
-      <article class="video-text-container">
-        <video class="video" src="videos/Game_Retro2026.mp4" title="Valentina e Tayná: Aventura no Reino dos Dinossauros" autoplay muted loop controls loading="lazy" data-aos="fade-right" data-aos-duration="1000">
-          Seu navegador não suporta o elemento de vídeo.
-        </video>
-        <div class="text-container1" data-aos="zoom-in-up" data-aos-duration="1000">
-          <p>
-            <b>Valentina e Tayná: Aventura no Reino dos Dinossauros</b></br>
-            <br>
-            Esse projeto nasceu de uma ideia especial: criar um jogo retrô para minhas filhas. O resultado foi um
-            game de plataforma feito com HTML, CSS e JavaScript, usando Canvas, com sons, fases, personagens,
-            cristais, inimigos e até um chefão final. Um projeto com propósito, desenvolvido inteiramente por meio
-            de conversas com o ChatGPT, o que também trouxe desafios reais de desenvolvimento para mobile.<br>
-            Site: <a href="https://game-retro-2026.vercel.app" target="_blank" rel="noopener noreferrer">Jogar</a> - Repositório: <a href="https://github.com/Carlos-CGS/GameRetro2026" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </p>
-        </div>
-      </article>
-      <article class="video-text-container">
-        <div class="text-container2" data-aos="zoom-in-up" data-aos-duration="1000">
-          <p>
-            <b>Projeto J.A.R.V.I.S.</b></br>
-            <br>
-            J.A.R.V.I.S. é um assistente virtual desenvolvido em Python que utiliza reconhecimento de voz,
-            síntese de fala e APIs avançada para realizar tarefas como buscas na web, previsão do tempo e
-            transcrição de textos, além de abrir aplicativos como calculadora, word, excel, dentre outros.<br>
-            Repositório: <a href="https://github.com/Carlos-CGS/Projeto-J.A.R.V.I.S." target="_blank" rel="noopener noreferrer">Projeto J.A.R.V.I.S.</a>
-          </p>
-        </div>
-        <video class="video" src="videos/videoJarvis.mp4" title="Video 1" autoplay muted loop controls loading="lazy" data-aos="fade-left" data-aos-duration="1000">
-          Seu navegador não suporta o elemento de vídeo.
-        </video>
-      </article>
-      <article class="video-text-container">
-        <video class="video" src="videos/KidsRunner.mp4" title="KdsRunner" autoplay muted loop controls loading="lazy" data-aos="fade-right" data-aos-duration="1000">
-          Seu navegador não suporta o elemento de vídeo.
-        </video>
-        <div class="text-container1" data-aos="zoom-in-up" data-aos-duration="1000">
-          <p>
-            <b>KidsRunner (Divertida Mente Runner)</b></br>
-            <br>
-            Jogo endless runner que foi criado em Python + Pygame para divertir minhas filhas pequenas que estavam 
-            em frente a TV assitindo um video e simulando que estavam jogando, O jogo possue seleção de personagem 
-            (Alegria, Tristeza, Raiva), sprites/sons em assets/, pontuação por desvios, contagem de colisões e tela de game over. 
-            Movimentos controlados por gestos com MediaPipe.<br>
-            Repositório: <a href="https://github.com/Carlos-CGS/Jogo-Kids-Runner" target="_blank" rel="noopener noreferrer">Jogo-Kids-Runner</a>
-          </p>
-        </div>
-      </article>
-      <article class="video-text-container">
-        <div class="text-container2" data-aos="zoom-in-up" data-aos-duration="1000">
-          <p>
-            <b>Controle de Acesso - Windows Forms (.NET C#)</b></br>
-            <br>
-            Aplicativo que desenvolvi no ano de 2019, quando não conhecia muito sobre a linguagem C#,
-            porém através de alguns tutorias no youtube fui aprendendo e desenvolvendo todo o projeto
-            utilizando o Windows Forms na IDE do Visual Studio.<br>
-            Repositório: <a href="https://github.com/Carlos-CGS/ProjetosCSharp/tree/main/ControleAcesso%20-%20Forms%20CSharp" target="_blank" rel="noopener noreferrer">Controle de Acesso - Windows Forms C#</a>
-          </p>
-        </div>
-        <video class="video" src="videos/windowsForms.mp4" title="Video 1" autoplay muted loop controls loading="lazy" data-aos="fade-left" data-aos-duration="1000" >
-          Seu navegador não suporta o elemento de vídeo.
-        </video>
-      </article>
-      <article class="video-text-container">
-        <video class="video" src="videos/siteBusca.mp4" title="Video 1" autoplay muted loop controls loading="lazy" data-aos="fade-right">
-          Seu navegador não suporta o elemento de vídeo.
-        </video>
-        <div class="text-container1" data-aos="zoom-in-up" data-aos-duration="1000">
-          <p>
-            <b>Avatar Tecnologias + Direcionamento Anúncios</b></br>
-            <br>Neste projeto o usuário pesquisa por uma tecnologia, sendo apresentado uma imagem gerada por IA 
-            referente a imagem pesquisa e uma breve descrição, executando esta busca em um objeto JavaScript.<br>
-            Site: <a href="https://projeto-assistente-busca-google.vercel.app/" target="_blank" rel="noopener noreferrer">Avatares Tecnologias</a> -
-            Repositório: <a href="https://github.com/Carlos-CGS/Projeto-AssistenteBusca" target="_blank" rel="noopener noreferrer">Repositório GitHub</a>
-          </p>
+          <div class="project-copy">
+            <h3 class="project-name">Site Grupo Guardião</h3>
+            <p>
+              Esse foi o primeiro site que desenvolvi profissionalmente, e ele me ensinou algo muito importante:
+              desenvolver não é apenas saber codar. O maior desafio é entender o que o cliente realmente deseja e
+              transformar isso em algo que represente o negócio dele. Uma coisa é estudar programação — outra é
+              construir algo que será usado no mundo real.<br>
+              Site: <a href="https://www.grupoguardiao.net.br" target="_blank" rel="noopener noreferrer">Grupo Guardião</a>
+            </p>
+          </div>
         </div>
       </article>
       <article class="video-text-container">
         <div class="text-container2" data-aos="zoom-in-up">
-          <p>
-            <b>Projeto Pokédex - DIO</b></br>
-            <br>Este projeto é uma Pokédex interativa desenvolvida como parte de um desafio da Digital Innovation One (DIO).<br>
-            A aplicação utiliza a PokeAPI para exibir uma lista de Pokémons e fiz algumas alterações como adicionar detalhamento do pokemon, quando ele é clicado, além de sombras e mouse hover.<br>
-            Site: <a href="https://pokedex-js-dio.vercel.app//" target="_blank" rel="noopener noreferrer">Projeto Pokédex - DIO</a> -
-            Repositório: <a href="https://github.com/Carlos-CGS/Pokedex-JS-DIO" target="_blank" rel="noopener noreferrer">Repositório GitHub</a>
-          </p>
+          <div class="project-copy">
+            <h3 class="project-name">WorldWar - Jogo Online Multiplayer</h3>
+            <p>
+              WorldWar é um jogo online multiplayer de estratégia por cartas, com partidas em tempo real. 
+              Iniciei o projeto em 2017, quando estava entrando no mundo da programação, mas não cheguei a finalizá-lo. 
+              Retomei em janeiro de 2026 concluindo em 3 dias, com ajuda do GitHub Copilot. O jogo possui modo online e offline com 
+              IA e multiplayer com matchmaking e sincronização de turnos, além de autenticação segura, rankings persistentes e uma galeria completa de cartas.<br>
+              Site: <a href="https://worldwar.infinityfreeapp.com">https://worldwar.infinityfreeapp.com</a> - Repositório: <a href="https://github.com/Carlos-CGS/WorldWar" target="_blank" rel="noopener noreferrer">WorldWar</a>
+            </p>
+          </div>
         </div>
-        <video class="video" src="videos/Pokedex.mp4" title="Video 1" autoplay muted loop controls loading="lazy" data-aos="fade-left" data-aos-duration="1000">
+        <video preload="none" playsinline poster="assets/images/posters/WorldWar1.webp" aria-label="Demonstração em vídeo: WorldWar — Jogo online multiplayer de cartas" class="video" src="videos/WorldWar1.mp4" title="WorldWar — Jogo online multiplayer de cartas" muted loop controls data-aos="fade-left">
+          Seu navegador não suporta o elemento de vídeo.
+        </video>
+      </article>
+      <article class="video-text-container">
+        <video preload="none" playsinline poster="assets/images/posters/MeuPet.webp" aria-label="Demonstração em vídeo: MeuPet — Sistema de Gestão Veterinária" class="video" src="videos/MeuPet.mp4" title="MeuPet — Sistema de Gestão Veterinária" muted loop controls data-aos="fade-right">
+          Seu navegador não suporta o elemento de vídeo.
+        </video>
+        <div class="text-container1" data-aos="zoom-in-up">
+          <div class="project-copy">
+            <h3 class="project-name">MeuPet — Sistema de Gestão Veterinária</h3>
+            <p>
+              Sistema web para clínicas veterinárias que cobre todo o fluxo de atendimento: cadastro de responsáveis
+              e pets, agenda por veterinário, prontuário com versionamento e trilha de auditoria, anexos e documentos
+              em PDF, cobranças, pagamentos, controle de caixa e relatórios em PDF e Excel. Desenvolvido com apoio de IA,
+              com banco PostgreSQL no Supabase e deploy no Render.<br>
+              Site: <a href="https://meupet-prjk.onrender.com/login" target="_blank" rel="noopener noreferrer">Acessar plataforma</a> -
+              Artigo: <a href="https://lnkd.in/p/dX3b-VJB" target="_blank" rel="noopener noreferrer">MeuPet no CodeVerse2026</a>
+            </p>
+          </div>
+        </div>
+      </article>
+      <article class="video-text-container">
+        <div class="text-container2" data-aos="zoom-in-up">
+          <div class="project-copy">
+            <h3 class="project-name">IntegraPsi — Plataforma SaaS para Psicólogos</h3>
+            <p>
+              O IntegraPsi é uma plataforma SaaS que desenvolvi com arquitetura multitenant, em que cada cliente tem
+              seu próprio ambiente isolado dentro do mesmo sistema, e que funciona como PWA, podendo ser instalada
+              no celular ou no computador como um aplicativo. O projeto me fez colocar em prática conceitos de
+              isolamento de dados, escalabilidade e experiência mobile.<br>
+              Site: <a href="https://integrapsi-web.onrender.com/login.html" target="_blank" rel="noopener noreferrer">Acessar plataforma</a> -
+              Artigo: <a href="https://lnkd.in/p/dYXGN9bZ" target="_blank" rel="noopener noreferrer">IntegraPsi no CodeVerse2026</a>
+            </p>
+          </div>
+        </div>
+        <video preload="none" playsinline poster="assets/images/posters/IntegraPsi.webp" aria-label="Demonstração em vídeo: IntegraPsi — Plataforma SaaS para Psicólogos" class="video" src="videos/IntegraPsi.mp4" title="IntegraPsi — Plataforma SaaS para Psicólogos" muted loop controls data-aos="fade-left">
+          Seu navegador não suporta o elemento de vídeo.
+        </video>
+      </article>
+      <article class="video-text-container">
+        <video preload="none" playsinline poster="assets/images/posters/Portaria_Digital_PI-III.webp" aria-label="Demonstração em vídeo: Portaria Digital e Controle de Reservas (PI III - Univesp)" class="video" src="videos/Portaria_Digital_PI-III.mp4" title="Portaria Digital e Controle de Reservas (PI III - Univesp)" muted loop controls data-aos="fade-right">
+          Seu navegador não suporta o elemento de vídeo.
+        </video>
+        <div class="text-container1" data-aos="zoom-in-up">
+          <div class="project-copy">
+            <h3 class="project-name">Portaria Digital e Controle de Reservas (PI III — Univesp)</h3>
+            <p>
+              Sistema desenvolvido para o Projeto Integrador III da Univesp: uma solução de Portaria Digital e Controle
+              de Reservas, com dashboard administrativo, cadastro de visitantes, encomendas, reservas de áreas comuns e
+              gerenciamento de moradores — tudo construído praticamente do zero. Trabalhei tanto a parte visual quanto
+              a lógica do sistema, organizando telas, banco de dados, estrutura administrativa e o fluxo de informações
+              entre os módulos, com bastante teste, correção e refatoração ao longo do processo.
+            </p>
+          </div>
+        </div>
+      </article>
+      <article class="video-text-container">
+        <div class="text-container2" data-aos="zoom-in-up">
+          <div class="project-copy">
+            <h3 class="project-name">AppGestão de Funcionários (PI II — Univesp)</h3>
+            <p>
+              Sistema web completo desenvolvido para o PI II da Univesp, com backend em .NET 8 + ASP.NET Identity + JWT, 
+              banco SQL Server e frontend HTML/CSS/JavaScript. Inclui validação de CPF, busca avançada, painel de KPIs, relatórios por período/posto/tipo, 
+              trilha de ocorrências e geração de PDF individual com logotipo e histórico.<br>
+              Repositório: <a href="https://github.com/Carlos-CGS/AppGestaoFuncionarios_PI2_Univesp" target="_blank" rel="noopener noreferrer">AppGestaoFuncionarios</a>
+            </p>
+          </div>
+        </div>
+        <video preload="none" playsinline poster="assets/images/posters/AppGestaoFuncionarios.webp" aria-label="Demonstração em vídeo: AppGestão de Funcionários (PI II — Univesp)" class="video" src="videos/AppGestaoFuncionarios.mp4" title="AppGestão de Funcionários (PI II — Univesp)" muted loop controls data-aos="fade-left">
+          Seu navegador não suporta o elemento de vídeo.
+        </video>
+      </article>
+      <article class="video-text-container">
+        <video preload="none" playsinline poster="assets/images/posters/Game_Retro2026.webp" aria-label="Demonstração em vídeo: Valentina e Tayná: Aventura no Reino dos Dinossauros" class="video" src="videos/Game_Retro2026.mp4" title="Valentina e Tayná: Aventura no Reino dos Dinossauros" muted loop controls data-aos="fade-right">
+          Seu navegador não suporta o elemento de vídeo.
+        </video>
+        <div class="text-container1" data-aos="zoom-in-up">
+          <div class="project-copy">
+            <h3 class="project-name">Valentina e Tayná: Aventura no Reino dos Dinossauros</h3>
+            <p>
+              Esse projeto nasceu de uma ideia especial: criar um jogo retrô para minhas filhas. O resultado foi um
+              game de plataforma feito com HTML, CSS e JavaScript, usando Canvas, com sons, fases, personagens,
+              cristais, inimigos e até um chefão final. Um projeto com propósito, desenvolvido inteiramente por meio
+              de conversas com o ChatGPT, o que também trouxe desafios reais de desenvolvimento para mobile.<br>
+              Site: <a href="https://game-retro-2026.vercel.app" target="_blank" rel="noopener noreferrer">Jogar</a> - Repositório: <a href="https://github.com/Carlos-CGS/GameRetro2026" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </p>
+          </div>
+        </div>
+      </article>
+      <article class="video-text-container">
+        <div class="text-container2" data-aos="zoom-in-up">
+          <div class="project-copy">
+            <h3 class="project-name">Projeto J.A.R.V.I.S.</h3>
+            <p>
+              J.A.R.V.I.S. é um assistente virtual desenvolvido em Python que utiliza reconhecimento de voz,
+              síntese de fala e APIs avançada para realizar tarefas como buscas na web, previsão do tempo e
+              transcrição de textos, além de abrir aplicativos como calculadora, word, excel, dentre outros.<br>
+              Repositório: <a href="https://github.com/Carlos-CGS/CodeVerse-Python2025/blob/main/J.A.R.V.I.S.py" target="_blank" rel="noopener noreferrer">Projeto J.A.R.V.I.S.</a>
+            </p>
+          </div>
+        </div>
+        <video preload="none" playsinline poster="assets/images/posters/videoJarvis.webp" aria-label="Demonstração em vídeo: Projeto J.A.R.V.I.S. — Assistente virtual em Python" class="video" src="videos/videoJarvis.mp4" title="Projeto J.A.R.V.I.S. — Assistente virtual em Python" muted loop controls data-aos="fade-left">
+          Seu navegador não suporta o elemento de vídeo.
+        </video>
+      </article>
+      <article class="video-text-container">
+        <video preload="none" playsinline poster="assets/images/posters/KidsRunner.webp" aria-label="Demonstração em vídeo: KidsRunner — Jogo em Python com MediaPipe" class="video" src="videos/KidsRunner.mp4" title="KidsRunner — Jogo em Python com MediaPipe" muted loop controls data-aos="fade-right">
+          Seu navegador não suporta o elemento de vídeo.
+        </video>
+        <div class="text-container1" data-aos="zoom-in-up">
+          <div class="project-copy">
+            <h3 class="project-name">KidsRunner (Divertida Mente Runner)</h3>
+            <p>
+              Jogo endless runner que foi criado em Python + Pygame para divertir minhas filhas pequenas que estavam 
+              em frente a TV assitindo um video e simulando que estavam jogando, O jogo possue seleção de personagem 
+              (Alegria, Tristeza, Raiva), sprites/sons em assets/, pontuação por desvios, contagem de colisões e tela de game over. 
+              Movimentos controlados por gestos com MediaPipe.<br>
+              Repositório: <a href="https://github.com/Carlos-CGS/Jogo-Kids-Runner" target="_blank" rel="noopener noreferrer">Jogo-Kids-Runner</a>
+            </p>
+          </div>
+        </div>
+      </article>
+      <article class="video-text-container">
+        <div class="text-container2" data-aos="zoom-in-up">
+          <div class="project-copy">
+            <h3 class="project-name">Controle de Acesso - Windows Forms (.NET C#)</h3>
+            <p>
+              Aplicativo que desenvolvi no ano de 2019, quando não conhecia muito sobre a linguagem C#,
+              porém através de alguns tutorias no youtube fui aprendendo e desenvolvendo todo o projeto
+              utilizando o Windows Forms na IDE do Visual Studio.<br>
+              Repositório: <a href="https://github.com/Carlos-CGS/ProjetosCSharp/tree/main/ControleAcesso%20-%20Forms%20CSharp" target="_blank" rel="noopener noreferrer">Controle de Acesso - Windows Forms C#</a>
+            </p>
+          </div>
+        </div>
+        <video preload="none" playsinline poster="assets/images/posters/windowsForms.webp" aria-label="Demonstração em vídeo: Controle de Acesso — Windows Forms (.NET C#)" class="video" src="videos/windowsForms.mp4" title="Controle de Acesso — Windows Forms (.NET C#)" muted loop controls data-aos="fade-left" >
+          Seu navegador não suporta o elemento de vídeo.
+        </video>
+      </article>
+      <article class="video-text-container">
+        <video preload="none" playsinline poster="assets/images/posters/siteBusca.webp" aria-label="Demonstração em vídeo: Avatar Tecnologias + Direcionamento de Anúncios" class="video" src="videos/siteBusca.mp4" title="Avatar Tecnologias + Direcionamento de Anúncios" muted loop controls data-aos="fade-right">
+          Seu navegador não suporta o elemento de vídeo.
+        </video>
+        <div class="text-container1" data-aos="zoom-in-up">
+          <div class="project-copy">
+            <h3 class="project-name">Avatar Tecnologias + Direcionamento Anúncios</h3>
+            <p>
+              Neste projeto o usuário pesquisa por uma tecnologia, sendo apresentado uma imagem gerada por IA 
+              referente a imagem pesquisa e uma breve descrição, executando esta busca em um objeto JavaScript.<br>
+              Site: <a href="https://projeto-assistente-busca-google.vercel.app/" target="_blank" rel="noopener noreferrer">Avatares Tecnologias</a> -
+              Repositório: <a href="https://github.com/Carlos-CGS/Projeto-AssistenteBusca" target="_blank" rel="noopener noreferrer">Repositório GitHub</a>
+            </p>
+          </div>
+        </div>
+      </article>
+      <article class="video-text-container">
+        <div class="text-container2" data-aos="zoom-in-up">
+          <div class="project-copy">
+            <h3 class="project-name">Projeto Pokédex - DIO</h3>
+            <p>
+              Este projeto é uma Pokédex interativa desenvolvida como parte de um desafio da Digital Innovation One (DIO).<br>
+              A aplicação utiliza a PokeAPI para exibir uma lista de Pokémons e fiz algumas alterações como adicionar detalhamento do pokemon, quando ele é clicado, além de sombras e mouse hover.<br>
+              Site: <a href="https://pokedex-js-dio.vercel.app//" target="_blank" rel="noopener noreferrer">Projeto Pokédex - DIO</a> -
+              Repositório: <a href="https://github.com/Carlos-CGS/Pokedex-JS-DIO" target="_blank" rel="noopener noreferrer">Repositório GitHub</a>
+            </p>
+          </div>
+        </div>
+        <video preload="none" playsinline poster="assets/images/posters/Pokedex.webp" aria-label="Demonstração em vídeo: Projeto Pokédex — DIO" class="video" src="videos/Pokedex.mp4" title="Projeto Pokédex — DIO" muted loop controls data-aos="fade-left">
           Seu navegador não suporta o elemento de vídeo.
         </video>
       </article>
@@ -466,7 +529,7 @@
       <div class="footer-main">
         <div class="footer-col footer-col-brand">
           <a href="#home" class="footer-logo-link" aria-label="Voltar ao início">
-            <img class="footer-logo" src="assets/images/logo.png" alt="Logotipo Carlos-CGS">
+            <img class="footer-logo" src="assets/images/logo.webp" loading="lazy" alt="Logotipo Carlos-CGS">
           </a>
           <p class="footer-slogan">Transformando ideias em código</p>
         </div>
@@ -522,11 +585,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
-  <script defer>
-    window.addEventListener('load', function() {
-      AOS.init();
-    });
-  </script>
   <script src="./assets/javascript/script.js" defer></script>
 </body>
 

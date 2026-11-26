@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página não encontrada | Carlos-CGS</title>
+  <meta name="robots" content="noindex">
+  <!-- O GitHub Pages serve esta página em qualquer endereço inexistente (inclusive em subpastas),
+       por isso os caminhos começam na raiz do site (/assets/...). -->
+  <link rel="icon" href="/assets/images/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="/assets/images/favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    // O site ficava em carlos-cgs.github.io/CGS/ antes do repositório virar Carlos-CGS.github.io:
+    // links antigos (Google, LinkedIn, currículos) vão para a mesma página no endereço novo.
+    (function () {
+      var p = location.pathname;
+      if (/^\/CGS(\/|$)/i.test(p)) {
+        location.replace((p.replace(/^\/CGS/i, '') || '/') + location.search + location.hash);
+      }
+    })();
+  </script>
+  <script>
+    // mesmo tema salvo pelo site (cgs_theme); sem escolha salva, segue o sistema
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('cgs_theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #090c10;
+      --card: #10161d;
+      --text: #e7ebf0;
+      --text-soft: #a8b2bf;
+      --gold: #edb23f;
+      --border: #2a313b;
+    }
+
+    [data-theme="light"] {
+      --bg: #e8edf2;
+      --card: #faf9f6;
+      --text: #18344d;
+      --text-soft: #475569;
+      --gold: #8a6000;
+      --border: #c9c3b7;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100svh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem 16px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Barlow', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      text-align: center;
+    }
+
+    main {
+      width: min(520px, 100%);
+      padding: 2.5rem 1.5rem;
+      border: 1px solid color-mix(in oklab, var(--gold) 30%, var(--border) 70%);
+      border-radius: 1.1rem;
+      background: var(--card);
+    }
+
+    img { width: 72px; height: 72px; }
+
+    .code {
+      margin: 0.6rem 0 0;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(3.5rem, 14vw, 5rem);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--gold);
+    }
+
+    h1 {
+      margin: 0.6rem 0 0.5rem;
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+
+    p { margin: 0 0 1.75rem; color: var(--text-soft); line-height: 1.5; }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 1.4rem;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #14181f;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    [data-theme="light"] a { color: #fff; }
+
+    a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="/assets/images/logo.webp" width="72" height="72" alt="">
+    <p class="code" aria-hidden="true">404</p>
+    <h1>Página não encontrada</h1>
+    <p>O endereço que você abriu não existe ou mudou de lugar.</p>
+    <a href="/">Voltar para a página inicial</a>
+  </main>
+</body>
+</html>

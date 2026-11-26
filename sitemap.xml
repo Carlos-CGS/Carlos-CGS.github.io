@@ -1,15 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://carlos-cgs.github.io/CGS/</loc>
-    <lastmod>2026-08-17</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://carlos-cgs.github.io/</loc>
+    <lastmod>2026-11-25</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://carlos-cgs.github.io/CGS/cursos.html</loc>
-    <lastmod>2026-08-17</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://carlos-cgs.github.io/codeverse.html</loc>
+    <lastmod>2026-11-25</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://carlos-cgs.github.io/cursos.html</loc>
+    <lastmod>2026-11-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://carlos-cgs.github.io/games/MemoriaTech-Game/</loc>
+    <lastmod>2026-11-25</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://carlos-cgs.github.io/games/GalinhaFeliz-Game/</loc>
+    <lastmod>2026-11-25</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://carlos-cgs.github.io/games/GeniusGame/</loc>
+    <lastmod>2026-11-25</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://carlos-cgs.github.io/games/JogoNumeroSecreto/</loc>
+    <lastmod>2026-11-25</lastmod>
+    <priority>0.5</priority>
   </url>
 </urlset>

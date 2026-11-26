@@ -1,3 +1,15 @@
+Copyright (c) 2026 Carlos Garcia
+
+O código-fonte deste repositório (HTML, CSS e JavaScript) está sob a licença MIT
+abaixo. As fotos e a identidade visual pessoal de Carlos Garcia e as imagens do
+CodeVerse.edu NÃO estão incluídas na licença MIT: veja "Exceções" no fim deste arquivo.
+
+The source code in this repository is licensed under the MIT License below.
+Photographs and the personal visual identity of Carlos Garcia, and the CodeVerse.edu
+images, are NOT covered by the MIT License: see "Exceptions" at the end of this file.
+
+-------------------------------------------------------------------------------
+
 MIT License
 
 Copyright (c) 2026 Carlos Garcia
@@ -19,3 +31,61 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+-------------------------------------------------------------------------------
+
+EXCEÇÕES (não cobertas pela licença MIT)
+
+1. Fotos e imagem pessoal: todos os direitos reservados
+
+   As fotografias de Carlos Garcia e as imagens que o retratam, incluindo:
+
+     - assets/images/hero-cadeira.webp
+     - assets/images/sobre-carlos.webp
+     - assets/images/profile.jpg
+     - assets/images/og-image.jpg
+
+   e qualquer outra foto de Carlos Garcia adicionada a este repositório, são de
+   propriedade de Carlos Garcia, com todos os direitos reservados. Elas não podem
+   ser copiadas, modificadas, redistribuídas nem usadas em outros sites, perfis,
+   projetos ou materiais sem autorização prévia e por escrito. O uso da imagem de
+   uma pessoa também é protegido por lei (direito de imagem).
+
+2. Identidade visual pessoal: todos os direitos reservados
+
+   O logotipo do leão (assets/images/logo.webp, assets/images/favicon-48.png,
+   assets/images/favicon-96.png, assets/images/favicon-192.png e
+   assets/images/apple-touch-icon.png) e o cartão holográfico com o nome
+   "Carlos Garcia" (assets/images/hero-cartao-holo.webp) seguem as mesmas
+   condições do item 1.
+
+3. CodeVerse.edu: todos os direitos reservados
+
+   As imagens do projeto CodeVerse.edu, incluindo todo o conteúdo da pasta
+   assets/images/codeverse-edu/ (logotipo, personagens e telas do aplicativo) e
+   assets/images/og-codeverse-edu.jpg, seguem as mesmas condições do item 1.
+
+4. Marcas de terceiros
+
+   Os logotipos de instituições, empresas, plataformas e tecnologias exibidos no
+   site pertencem aos seus respectivos donos e aparecem apenas para identificar
+   cursos, certificações e ferramentas.
+
+EXCEPTIONS (not covered by the MIT License)
+
+1. Photographs of Carlos Garcia, including the files listed in item 1 above and
+   any other photo of him added to this repository, are (c) Carlos Garcia, all
+   rights reserved. They may not be copied, modified, redistributed or used in
+   other websites, profiles, projects or materials without prior written
+   permission.
+
+2. The lion logo and the holographic name card listed in item 2 above are
+   (c) Carlos Garcia, all rights reserved, under the same terms.
+
+3. The CodeVerse.edu images, including everything in the
+   assets/images/codeverse-edu/ folder (logo, characters and app screenshots) and
+   assets/images/og-codeverse-edu.jpg, are (c) Carlos Garcia, all rights
+   reserved, under the same terms.
+
+4. Third-party logos belong to their respective owners and are shown for
+   identification purposes only.

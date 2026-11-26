@@ -740,15 +740,52 @@
     });
   }
 
+  // Aba sem dados em CGS_CODEVERSE (CodeVerse.edu) = painel estático #codeverse-edu no HTML.
+  // A classe no <body> alterna entre esse painel e as seções geradas para 2025/2026.
+  // Trocar de aba mantém a página no topo (junto das abas), sem rolar até os artigos.
+  function showTab(year) {
+    setActiveTab(year);
+    const isStatic = !data[year];
+    document.body.classList.toggle('is-codeverse-edu', isStatic);
+    document.body.dataset.codeverseTab = year; // permite estilo por aba (ex.: fundo da 2025)
+    if (!isStatic) renderYear(year);
+  }
+
   tabs.forEach(function (tab) {
     tab.addEventListener('click', function () {
-      const year = tab.dataset.year;
-      setActiveTab(year);
-      renderYear(year);
-      resultsEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      showTab(tab.dataset.year);
     });
   });
 
-  setActiveTab('2025');
-  renderYear('2025');
+  // A primeira aba do HTML é a que abre por padrão.
+  showTab(tabs.length ? tabs[0].dataset.year : '2025');
+})();
+
+// Ampliação das capturas do CodeVerse.edu em um <dialog> (fecha pelo botão, Esc ou clique fora).
+// Sem suporte a <dialog>, o link segue abrindo a imagem em nova aba.
+(function () {
+  const dialog = document.getElementById('cve-lightbox');
+  if (!dialog || typeof dialog.showModal !== 'function') return;
+  const img = dialog.querySelector('img');
+  const caption = dialog.querySelector('.cve-lightbox-caption');
+
+  document.querySelectorAll('.cve-shot a').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      const thumb = link.querySelector('img');
+      const figcaption = link.closest('figure').querySelector('figcaption');
+      img.src = link.href;
+      img.alt = thumb ? thumb.alt : '';
+      caption.textContent = figcaption ? figcaption.textContent : '';
+      dialog.showModal();
+    });
+  });
+
+  dialog.querySelector('.cve-lightbox-close').addEventListener('click', function () {
+    dialog.close();
+  });
+  // Clique no fundo escurecido (fora da imagem) fecha.
+  dialog.addEventListener('click', function (event) {
+    if (event.target === dialog) dialog.close();
+  });
 })();

@@ -105,19 +105,22 @@
   --panel-active-glow: 0.3;
 }
 
+/* Tema claro em três camadas: fundo azul-acinzentado -> seções bege -> cards branco quente.
+   Dourado #8A6000 (e não #956800): é o tom que mantém contraste >= 4,5:1 nos três fundos. */
 [data-theme="light"] {
-  --bg: #f3f6fa;
-  --surface: #eaf0f6;
-  --card: #ffffff;
+  --bg: #e8edf2;
+  --surface: #f3f0ea;
+  --card: #faf9f6;
   --text: #1f2937;
-  --text-soft: #4b5563;
+  --text-soft: #475569;
+  --heading: #18344d;
   --primary: #2e5f8a;
   --primary-700: #224969;
-  --gold: #9a6b00;
-  --muted: #d7dde5;
-  --border: #c7d0db;
-  --topbar-bg: rgba(255, 255, 255, 0.82);
-  --shadow: 0 8px 22px rgba(16, 24, 40, 0.12);
+  --gold: #8a6000;
+  --muted: #e2ddd3;
+  --border: #c9c3b7;
+  --topbar-bg: rgba(250, 249, 246, 0.9);
+  --shadow: 0 8px 22px rgba(24, 52, 77, 0.12);
   --ring: 0 0 0 3px rgba(46, 95, 138, 0.26);
   --cinematic-overlay: linear-gradient(150deg, rgba(247, 249, 251, 0.78) 0%, rgba(236, 241, 246, 0.44) 40%, rgba(242, 245, 249, 0.7) 100%);
   --cinematic-glow: radial-gradient(circle at 35% 10%, rgba(154, 107, 0, 0.08) 0%, rgba(46, 95, 138, 0.06) 35%, transparent 76%);
@@ -181,15 +184,7 @@
 }
 
 
-[data-theme="light"] .hero-availability {
-  border-color: #7bbf87;
-  background: #e8f8ec;
-  color: #1f5130;
-}
 
-[data-theme="light"] .hero-availability::before {
-  background: #3da55a;
-}
 
 [data-theme="light"] #sobre,
 [data-theme="light"] #tech-content,
@@ -665,7 +660,7 @@ section#projetos {
 
 .hero-photo-layer {
   z-index: 0;
-  background-image: url("../images/hero-background.jpg");
+  background-image: url("../images/hero-background.webp");
 }
 
 .hero-ornament-fore {
@@ -677,7 +672,7 @@ section#projetos {
 /* Tema claro: usa a versao clara da foto de fundo; o ornamento em primeiro plano
    e transparente e funciona em ambos os temas, entao so a imagem de fundo troca. */
 [data-theme="light"] .hero-photo-layer {
-  background-image: url("../images/hero-background-w.png");
+  background-image: url("../images/hero-background-w.webp");
 }
 
 /* Eco discreto do hero em outras secoes - brilho abstrato (sem formas figurativas),
@@ -739,32 +734,7 @@ section#projetos {
   font-size: 2.1rem;
 }
 
-.hero-availability {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin-top: clamp(0.15rem, 0.8vh, 0.35rem);
-  margin-bottom: 0.12rem;
-  padding: clamp(0.25rem, 1vh, 0.35rem) 0.8rem;
-  border: 1px solid color-mix(in oklab, #7ae582 75%, var(--gold) 25%);
-  background: color-mix(in oklab, #7ae582 14%, transparent);
-  border-radius: 999px;
-  color: color-mix(in oklab, #c8f7cc 80%, #fff 20%);
-  font-size: 0.72rem;
-  letter-spacing: 0.08rem;
-  text-transform: uppercase;
-  font-weight: 700;
-}
 
-.hero-availability::before {
-  content: "";
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
-  background: #7ae582;
-  box-shadow: 0 0 0 rgba(122, 229, 130, 0.65);
-  animation: availabilityPulse 1.9s infinite;
-}
 
 @keyframes availabilityPulse {
   0% {
@@ -1313,7 +1283,7 @@ header.banner:not(:has(.banner-content)) {
   box-sizing: border-box;
   position: relative;
   background-size: cover;
-  background-image: url("../images/codigos.jpeg");
+  background-image: url("../images/codigos.webp");
   background-attachment: fixed;
   border-top: 0.0625rem solid color-mix(in oklab, var(--gold) 50%, var(--primary) 25%, transparent);
   border-bottom: 0.0625rem solid color-mix(in oklab, var(--gold) 50%, var(--primary) 25%, transparent);
@@ -3354,13 +3324,6 @@ footer .brand {
     line-height: 1.35;
   }
 
-  .hero-availability {
-    font-size: 0.62rem;
-    letter-spacing: 0.05rem;
-    padding: 0.3rem 0.62rem;
-    margin-top: 0.2rem;
-    margin-bottom: 0.38rem;
-  }
 
   .social-icons {
     display: flex !important;
@@ -3528,8 +3491,17 @@ footer .brand {
     max-width: 54ch;
   }
 
+  /* no mobile o <p> fica alinhado à esquerda: o wrapper não centraliza */
+  #projetos .text-container1 .project-copy,
+  #projetos .text-container2 .project-copy {
+    max-width: none;
+    margin: 0;
+  }
+
   #projetos .text-container1 p b,
-  #projetos .text-container2 p b {
+  #projetos .text-container2 p b,
+  #projetos .text-container1 .project-name,
+  #projetos .text-container2 .project-name {
     font-size: clamp(0.9rem, 2.65vw, 1rem);
   }
 
@@ -4049,6 +4021,27 @@ nav {
   margin-bottom: 0.55rem;
   font-size: clamp(1.03rem, 1.2vw, 1.24rem);
   letter-spacing: 0.03rem;
+  color: color-mix(in oklab, var(--text) 68%, var(--gold) 32%);
+}
+
+/* Título do projeto como <h3> (SEO) com o mesmo visual do antigo <b>.
+   .project-copy tem a mesma fonte/largura do <p>, para o título alinhar com o texto */
+.text-container1 .project-copy,
+.text-container2 .project-copy {
+  max-width: 62ch;
+  margin: 0 auto;
+  font-size: clamp(0.98rem, 1.05vw, 1.12rem);
+}
+
+.text-container1 .project-name,
+.text-container2 .project-name {
+  margin: 0 0 0.55rem;
+  font-family: inherit;
+  font-size: clamp(1.03rem, 1.2vw, 1.24rem);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.03rem;
+  text-align: left;
   color: color-mix(in oklab, var(--text) 68%, var(--gold) 32%);
 }
 
@@ -4956,6 +4949,7 @@ nav {
   }
 
   .navegacao_link {
+    box-sizing: border-box; /* width:100% + padding/borda passava da caixa do menu e era cortado */
     font-size: 0.87rem;
     padding: 0.56rem 0.66rem;
     text-align: center;
@@ -6368,3 +6362,2180 @@ nav {
 }
 
 
+
+/* Texto só para leitores de tela e buscadores (ex.: h1 da página de cursos) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+
+/* ====== CodeVerse.edu: aba com visual espacial (codeverse.html) ======
+   Ativa com body.is-codeverse-edu (alternado por codeverse.js). Os cards de
+   personagens são sempre escuros, porque as artes originais têm fundo azul-marinho. */
+.codeverse-page {
+  --cve-bg: #0b1026;
+  --cve-bg-2: #131b44;
+  --cve-card: rgba(22, 31, 72, 0.72);
+  --cve-border: rgba(110, 168, 255, 0.28);
+  --cve-text: #eef2ff;
+  --cve-soft: #b9c4e4;
+  --cve-accent: #5ad1ff;
+  --cve-heading-alt: #ffd36b;
+  --cve-yellow: #ffc83d;
+  --cve-success: #4ade80;
+  --cve-shadow: 0 10px 30px rgba(3, 8, 30, 0.45);
+  --cve-star: rgba(255, 255, 255, 0.6);
+}
+
+[data-theme="light"] .codeverse-page {
+  --cve-bg: #eef4ff;
+  --cve-bg-2: #dbe7ff;
+  --cve-card: rgba(255, 255, 255, 0.92);
+  --cve-border: rgba(37, 99, 235, 0.22);
+  --cve-text: #0f1b3d;
+  --cve-soft: #3d4b6b;
+  --cve-accent: #0369a1;
+  --cve-heading-alt: #1d4ed8;
+  --cve-success: #15803d;
+  --cve-shadow: 0 8px 24px rgba(30, 58, 138, 0.1);
+  --cve-star: rgba(37, 99, 235, 0.22);
+}
+
+/* Alterna entre o painel do CodeVerse.edu e as seções geradas das outras abas */
+.codeverse-page:not(.is-codeverse-edu) #codeverse-edu,
+.is-codeverse-edu #codeverse-content > section:not(#codeverse-edu) {
+  display: none !important;
+}
+
+/* Fundo espacial discreto: estrelas pequenas em ladrilhos + brilho azul no topo */
+body.codeverse-page.is-codeverse-edu {
+  background-color: var(--cve-bg);
+  background-image:
+    radial-gradient(circle at 24px 36px, var(--cve-star) 1px, transparent 1.6px),
+    radial-gradient(circle at 150px 90px, var(--cve-star) 0.8px, transparent 1.4px),
+    radial-gradient(circle at 210px 190px, var(--cve-star) 1.1px, transparent 1.7px),
+    radial-gradient(circle at 80px 230px, var(--cve-star) 0.7px, transparent 1.3px),
+    radial-gradient(ellipse 90% 50% at 50% 0%, color-mix(in oklab, var(--cve-bg-2) 100%, transparent) 0%, transparent 70%);
+  background-size: 260px 260px, 260px 260px, 260px 260px, 260px 260px, 100% 1200px;
+  background-repeat: repeat, repeat, repeat, repeat, no-repeat;
+}
+
+.is-codeverse-edu header.banner {
+  background: transparent;
+  border-bottom: 0;
+}
+
+/* Abas no modo CodeVerse.edu */
+.is-codeverse-edu .codeverse-tab {
+  min-height: 44px;
+  background: var(--cve-card);
+  border-color: var(--cve-border);
+  color: var(--cve-text);
+}
+
+.is-codeverse-edu .codeverse-tab:hover {
+  border-color: var(--cve-accent);
+  color: var(--cve-text);
+}
+
+.is-codeverse-edu .codeverse-tab.is-active {
+  background: var(--cve-yellow);
+  border-color: transparent;
+  color: #1a1606;
+  box-shadow: 0 6px 18px rgba(255, 200, 61, 0.3);
+}
+
+.codeverse-tab:focus-visible {
+  outline: 3px solid var(--cve-accent);
+  outline-offset: 3px;
+}
+
+/* Painel */
+.cve {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  width: min(1100px, 92%);
+  margin: 1.2rem auto 4rem;
+  color: var(--cve-text);
+}
+
+.cve ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cve-card {
+  background: var(--cve-card);
+  border: 1px solid var(--cve-border);
+  border-radius: 1.1rem;
+  box-shadow: var(--cve-shadow);
+}
+
+.cve-icon {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+
+.cve-title {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-body);
+  font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  text-align: left;
+  color: var(--cve-accent);
+}
+
+.cve-title--center {
+  text-align: center;
+  margin-bottom: -0.4rem;
+}
+
+/* Apresentação principal: texto + logo */
+.cve-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem 2.5rem;
+  padding: 1.5rem 0;
+}
+
+.cve-intro-copy {
+  border-left: 5px solid #ffc83d;
+  padding-left: 1.4rem;
+}
+
+.cve-intro-title {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-body);
+  font-size: clamp(1.65rem, 3.5vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  text-align: left;
+  text-transform: none;
+  color: var(--cve-text);
+}
+
+.cve-intro-title span {
+  display: block;
+  color: var(--cve-accent);
+}
+
+.cve-intro-text {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.02rem, 1.6vw, 1.2rem);
+  color: var(--cve-soft);
+}
+
+.cve-intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.cve-intro-actions .cve-btn--primary {
+  padding: 0.8rem 1.6rem;
+  font-size: 1rem;
+}
+
+.cve-btn--outline,
+.cve-btn--outline:visited {
+  border: 2px solid var(--cve-accent);
+  background: transparent;
+  color: var(--cve-text);
+}
+
+.cve-btn--outline .cve-icon {
+  color: var(--cve-accent);
+}
+
+.cve-intro-logo {
+  justify-self: center;
+  width: min(380px, 100%);
+  height: auto;
+  filter: drop-shadow(0 14px 34px color-mix(in oklab, var(--cve-accent) 28%, transparent));
+}
+
+/* Sobre o projeto: ícone + título | divisor | texto */
+.cve-about {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr);
+  align-items: center;
+  scroll-margin-top: 1rem;
+}
+
+.cve-about-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.6rem 1.8rem;
+}
+
+.cve-about-head .cve-title {
+  margin: 0;
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  line-height: 1.1;
+}
+
+.cve-about-icon {
+  position: relative;
+  flex: none;
+  width: 64px;
+  height: 64px;
+}
+
+.cve-about-book {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 64px;
+  height: 52px;
+  color: var(--cve-accent);
+}
+
+.cve-about-star {
+  position: absolute;
+  top: -8px;
+  left: 20px;
+  width: 24px;
+  height: 24px;
+  color: #ffc83d;
+}
+
+.cve-about-text {
+  padding: 1.6rem 1.8rem;
+  border-left: 1px solid var(--cve-border);
+}
+
+.cve-about-text p {
+  margin: 0 0 0.85rem;
+  color: var(--cve-soft);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.cve-about-text p:last-child {
+  margin-bottom: 0;
+}
+
+.cve-about-text strong {
+  color: var(--cve-text);
+}
+
+.cve a:focus-visible {
+  outline: 3px solid var(--cve-yellow);
+  outline-offset: 3px;
+}
+
+/* Galeria "Veja o app funcionando" */
+.cve-app {
+  margin: 0; /* anula o "section { margin: 6.25rem auto }" global */
+}
+
+.cve-app-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.3rem;
+}
+
+.cve-shot {
+  margin: 0;
+}
+
+.cve-shot--wide {
+  grid-column: 1 / -1;
+}
+
+.cve-shot a {
+  display: block;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid var(--cve-border);
+  box-shadow: var(--cve-shadow);
+  transition: transform 0.2s ease;
+}
+
+.cve-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cve-shot a:hover {
+  transform: translateY(-2px);
+}
+
+.cve-shot figcaption {
+  margin-top: 0.5rem;
+  text-align: center;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: var(--cve-soft);
+}
+
+/* Indicadores */
+.cve-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.cve-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.95rem 1.1rem;
+  color: var(--cve-text);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.cve-stat > .cve-icon {
+  width: 30px;
+  height: 30px;
+  color: var(--cve-accent);
+}
+
+.cve-stat strong {
+  font-size: 1.15rem;
+}
+
+.cve-stat small {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--cve-soft);
+}
+
+.cve-stat--status {
+  border-color: color-mix(in oklab, var(--cve-success) 60%, transparent);
+}
+
+.cve-stat--status > .cve-icon {
+  color: var(--cve-success);
+}
+
+/* Recursos */
+.cve-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.9rem;
+}
+
+/* Ícone e título na mesma linha; descrição e selo ocupam a largura toda abaixo */
+.cve-feature {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  align-content: start;
+  column-gap: 0.8rem;
+  padding: 1.1rem 1.15rem 1.2rem;
+}
+
+.cve-feature > p,
+.cve-feature > .cve-badge {
+  grid-column: 1 / -1;
+}
+
+.cve-feature-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--cve-accent) 14%, transparent);
+  color: var(--cve-accent);
+}
+
+.cve-feature h3 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--cve-heading-alt);
+}
+
+.cve-feature p {
+  margin: 0.7rem 0 0;
+  color: var(--cve-soft);
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.cve-badge {
+  justify-self: start;
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--cve-heading-alt);
+}
+
+/* Tripulação */
+.cve-subtitle {
+  margin: 0 auto;
+  max-width: 62ch;
+  text-align: center;
+  color: var(--cve-soft);
+  line-height: 1.55;
+}
+
+.cve-crew {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.cve-crew-card {
+  padding: 0.7rem 0.55rem 1rem;
+  text-align: center;
+  background: #151d42;
+  border-color: rgba(110, 168, 255, 0.3);
+}
+
+.cve-crew-card img {
+  display: block;
+  width: 100%;
+  max-width: 146px;
+  height: auto;
+  margin: 0 auto 0.45rem;
+}
+
+.cve-crew-card h3 {
+  margin: 0 0 0.2rem;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.cve-crew-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.35;
+  color: #c3cdec;
+}
+
+.cve-crew-link {
+  margin: -0.6rem 0 0;
+  text-align: center;
+}
+
+.cve-crew-link a,
+.cve-crew-link a:visited {
+  color: var(--cve-accent);
+  font-weight: 700;
+  text-underline-offset: 0.2rem;
+}
+
+/* Chamada final */
+.cve-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  padding-top: 0.6rem;
+  text-align: center;
+}
+
+.cve-cta p {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--cve-soft);
+  line-height: 1.6;
+}
+
+.cve-cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.cve-btn,
+.cve-btn:visited {
+  box-sizing: border-box; /* min-height de 48px inclui o padding (área de toque sem inflar o botão) */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.8rem 1.6rem;
+  border-radius: 999px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cve-btn--primary,
+.cve-btn--primary:visited {
+  padding: 1rem 2.6rem;
+  background: #ffc83d;
+  color: #1a1606;
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  box-shadow: 0 8px 26px rgba(255, 200, 61, 0.35);
+}
+
+.cve-btn--ghost,
+.cve-btn--ghost:visited {
+  border: 1px solid var(--cve-border);
+  background: var(--cve-card);
+  color: var(--cve-text);
+}
+
+.cve-btn:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 960px) {
+  .cve-app-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cve-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cve-crew {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .cve-intro {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 0.5rem;
+  }
+
+  .cve-intro-logo {
+    width: min(260px, 70%);
+  }
+
+  .cve-about {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cve-about-head {
+    padding: 1.2rem 1.15rem 0;
+  }
+
+  .cve-about-text {
+    padding: 1rem 1.15rem 1.2rem;
+    border-left: 0;
+  }
+
+  .is-codeverse-edu .codeverse-tab {
+    padding: 0.6rem 1rem;
+    font-size: 0.86rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .cve {
+    width: min(1100px, 94%);
+    gap: 1.4rem;
+  }
+
+  /* Abertura */
+  .cve-intro {
+    gap: 1.1rem;
+    padding: 0.25rem 0 0.75rem;
+  }
+
+  .cve-intro-copy {
+    padding-left: 1rem;
+  }
+
+  .cve-intro-text {
+    margin-bottom: 1.1rem;
+  }
+
+  .cve-intro-logo {
+    width: min(210px, 58%);
+  }
+
+  .cve-intro-actions .cve-btn,
+  .cve-cta-buttons .cve-btn {
+    width: 100%;
+  }
+
+  /* Sobre o projeto */
+  .cve-about-head {
+    padding: 1.15rem 1.1rem 0;
+  }
+
+  .cve-about-text {
+    padding: 0.85rem 1.1rem 1.15rem;
+  }
+
+  .cve-about-text p {
+    font-size: 0.98rem;
+    line-height: 1.6;
+  }
+
+  /* Capturas: uma por linha para dar para ler as telas */
+  .cve-app-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.2rem;
+  }
+
+  .cve-shot--phone {
+    width: min(300px, 100%);
+    margin: 0 auto;
+  }
+
+  /* Indicadores */
+  .cve-stat {
+    padding: 0.8rem 0.85rem;
+    gap: 0.6rem;
+  }
+
+  .cve-stat > .cve-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  /* Tripulação: 3 centralizados + 4 (grade de 8 colunas, cada card ocupa 2) */
+  .cve-crew {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 0.55rem 0.4rem;
+  }
+
+  .cve-crew-card {
+    grid-column: span 2;
+    padding: 0.5rem 0.25rem 0.7rem;
+  }
+
+  .cve-crew-card:first-child {
+    grid-column: 2 / span 2;
+  }
+
+  .cve-crew-card img {
+    margin-bottom: 0.3rem;
+  }
+
+  .cve-crew-card h3 {
+    font-size: 0.92rem;
+  }
+
+  .cve-crew-card p {
+    font-size: 0.72rem;
+    line-height: 1.3;
+  }
+}
+
+/* Tela estreita demais para 4 cards legíveis: 3 + 3 + 1 centralizado */
+@media (max-width: 345px) {
+  .cve-crew {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cve-crew-card,
+  .cve-crew-card:first-child {
+    grid-column: auto;
+  }
+
+  .cve-crew-card:last-child {
+    grid-column: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* "Conhecer o projeto" pula direto, sem rolagem animada */
+  html:has(body.codeverse-page) {
+    scroll-behavior: auto;
+  }
+
+  .cve-shot a,
+  .cve-btn {
+    transition: none;
+  }
+
+  .cve-shot a:hover,
+  .cve-btn:hover {
+    transform: none;
+  }
+}
+
+/* Aba CodeVerse Python 2025: fundo azul-escuro inspirado na capa do J.A.R.V.I.S. (só no tema escuro) */
+:root:not([data-theme="light"]) body.codeverse-page[data-codeverse-tab="2025"] {
+  --bg: #050f18;
+  --surface: #0a1824;
+  --card: #0a1621;
+  background-color: var(--bg);
+  background-image: radial-gradient(ellipse 80% 40% at 50% 0%, rgba(34, 211, 238, 0.08), transparent 70%);
+}
+
+/* ====== CodeVerse: ajustes gerais (abas, aba ativa, ampliação, botões flutuantes) ====== */
+/* Aba ativa também sublinhada: não depende só da cor */
+.codeverse-tab.is-active {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* Ampliação das capturas (<dialog>) */
+.cve-lightbox {
+  width: min(96vw, 1100px);
+  max-height: 94vh;
+  padding: 0.75rem;
+  border: 1px solid rgba(110, 168, 255, 0.35);
+  border-radius: 1rem;
+  background: #0b1026;
+  color: #eef2ff;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.cve-lightbox::backdrop {
+  background: rgba(3, 6, 20, 0.82);
+}
+
+.cve-lightbox img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(94vh - 7rem);
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 0.6rem;
+}
+
+.cve-lightbox-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 0 0.5rem auto;
+  border: 1px solid rgba(110, 168, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cve-lightbox-close:focus-visible {
+  outline: 3px solid #ffc83d;
+  outline-offset: 3px;
+}
+
+.cve-lightbox-caption {
+  margin: 0.6rem 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #c3cdec;
+}
+
+@media (max-width: 560px) {
+  /* Abas sempre numa linha */
+  .codeverse-page .codeverse-tabs {
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+  }
+
+  .codeverse-page .codeverse-tab {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.5rem 0.6rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+}
+
+/* Abaixo de ~420px o nome completo não cabe: a aba do meio vira "Python 2025" (aria-label mantém o nome completo) */
+@media (max-width: 419px) {
+  .codeverse-page .codeverse-tab {
+    padding: 0.5rem 0.45rem;
+    font-size: clamp(0.72rem, 3.4vw, 0.84rem);
+  }
+
+  .codeverse-tab-prefix {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  /* Botões flutuantes compactos, respeitando a área segura do aparelho */
+  .courses-page .cta-contact {
+    left: calc(12px + env(safe-area-inset-left));
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .courses-page .cta-contact-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .courses-page .cta-contact-icon {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+
+  .courses-page .btn-home {
+    right: calc(12px + env(safe-area-inset-right));
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+  }
+
+  /* Espaço no fim para os botões não cobrirem o rodapé */
+  .courses-page .site-footer {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* ====== Tecnologias (home) no celular: logos e rótulos sempre dentro do card ====== */
+@media (max-width: 768px) {
+  #tech-content .tech-card {
+    min-width: 0;
+  }
+
+  #tech-content .tech-card img,
+  #tech-content .tech-card-languages img,
+  #tech-content .tech-card-tools img {
+    box-sizing: border-box; /* o padding do "chip" branco conta dentro da largura */
+    max-width: 100% !important;
+  }
+
+  #tech-content .tech-card-label,
+  #tech-content .tech-grid-languages .tech-card:nth-child(n) .tech-card-label {
+    max-width: 100% !important; /* anula os limites fixos antigos (55px, Python 50px, JavaScript 38px) */
+    word-break: normal !important; /* evitava "MARKDOW N" e "JAVASC RIPT": só quebra entre palavras */
+    overflow-wrap: normal;
+  }
+}
+
+/* Celular: 4 por linha em linguagens e ferramentas (7 e 5 deixavam logos e rótulos sem espaço).
+   Grade de 8 colunas com cada card ocupando 2, para centralizar a última linha incompleta. */
+@media (max-width: 480px) {
+  #tech-content .tech-grid-languages,
+  #tech-content .tech-grid-tools {
+    grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+  }
+
+  #tech-content .tech-grid-languages .tech-card,
+  #tech-content .tech-grid-tools .tech-card {
+    grid-column: span 2;
+  }
+
+  /* Primeiro card de uma última linha com 3, 2 ou 1 card: desloca para centralizar */
+  #tech-content .tech-grid-languages .tech-card:nth-child(4n + 1):nth-last-child(3),
+  #tech-content .tech-grid-tools .tech-card:nth-child(4n + 1):nth-last-child(3) {
+    grid-column: 2 / span 2;
+  }
+
+  #tech-content .tech-grid-languages .tech-card:nth-child(4n + 1):nth-last-child(2),
+  #tech-content .tech-grid-tools .tech-card:nth-child(4n + 1):nth-last-child(2) {
+    grid-column: 3 / span 2;
+  }
+
+  #tech-content .tech-grid-languages .tech-card:nth-child(4n + 1):last-child,
+  #tech-content .tech-grid-tools .tech-card:nth-child(4n + 1):last-child {
+    grid-column: 4 / span 2;
+  }
+}
+
+/* ====== Capa v3 (home): cenário + foto + mesa + cartão à esquerda, texto à direita ======
+   Ordem de trás para frente: fundo (.hero-photo-layer) -> foto -> mesa -> cartão -> texto.
+   .hero-stage não cria camada própria (sem z-index/transform), então foto, mesa e cartão
+   se intercalam dentro da camada do .cinematic-content. A mesa ocupa a largura da tela. */
+#home .hero-layout {
+  --layout-w: min(1180px, 92vw);
+  /* Proporções medidas na imagem de referência: mesa fina (~13% da altura, o notebook do fundo
+     fica apoiado nela) e foto ~1,8x a altura da tela, de modo que o tampo passe na altura da
+     perna cruzada (42% da foto) e os pés fiquem abaixo da borda da capa. */
+  --desk-h: clamp(80px, 13svh, 140px);
+  --photo-h: min(147.6svh, 94vw); /* reduzida 2x 10% a pedido */
+  --stage-left: calc((100vw - var(--layout-w)) / 2);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0 clamp(1.5rem, 4vw, 3.5rem);
+  width: var(--layout-w);
+  max-width: none;
+  margin: 0 auto;
+  padding: 0;
+  flex: 1 1 auto;
+  text-align: left;
+}
+
+#home .hero-stage {
+  position: relative;
+  min-height: 0;
+}
+
+/* Foto maior que a área: a parte de baixo (pés e base da cadeira) sai pela borda e fica atrás da mesa */
+#home .hero-visual-photo {
+  position: absolute;
+  z-index: 1;
+  /* celular na mão por volta de 45% da largura da tela, como na referência */
+  left: calc(46.5vw - 0.47 * var(--photo-h) - var(--stage-left));
+  /* o tampo da mesa cai a 42% da altura da foto (perna cruzada): pés, tênis e base da
+     cadeira ficam atrás da mesa e fora da capa */
+  bottom: calc(var(--desk-h) - 0.58 * var(--photo-h));
+  width: auto;
+  max-width: none;
+  height: var(--photo-h);
+  pointer-events: none;
+  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.5));
+}
+
+#home .hero-desk {
+  position: absolute;
+  z-index: 2;
+  bottom: 0;
+  left: calc((100vw - var(--layout-w)) / -2);
+  width: 100vw;
+  height: var(--desk-h);
+  pointer-events: none;
+}
+
+#home .hero-desk {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+#home .hero-desk img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  /* tampo escuro e brilhante como na referência (a imagem original é grafite claro) */
+  filter: brightness(0.5) saturate(1.4);
+}
+
+/* Reflexos: azul sob o cartão, dourado sob o notebook, e tom azul-marinho escurecendo para a frente */
+#home .hero-desk::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 13% 95% at 14% 0%, rgba(56, 160, 255, 0.38), transparent 70%),
+    radial-gradient(ellipse 22% 95% at 84% 0%, rgba(255, 178, 80, 0.3), transparent 70%),
+    linear-gradient(to bottom, rgba(60, 100, 170, 0.2) 0%, rgba(5, 10, 25, 0.35) 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+/* Cartão holográfico apoiado sobre o tampo, na frente da foto, sem cobrir o rosto */
+#home .hero-visual-card {
+  position: absolute;
+  z-index: 3;
+  left: calc(2.6vw - var(--stage-left));
+  bottom: calc(var(--desk-h) * 0.7);
+  /* reduzido 23% a pedido (antes: clamp(170px, min(26vw, 40svh), 380px)) */
+  width: clamp(131px, min(20vw, 30.8svh), 293px);
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 0 22px rgba(56, 189, 248, 0.35));
+}
+
+/* Notebook à direita, apoiado no tampo (mesma camada do cartão: na frente da mesa, atrás do texto).
+   A ponta direita sai um pouco da tela, como na referência. */
+#home .hero-notebook {
+  position: absolute;
+  z-index: 3;
+  left: calc(67vw - var(--stage-left));
+  bottom: calc(var(--desk-h) * 0.6);
+  width: min(42vw, 88svh);
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.55));
+}
+
+#home .hero-copy {
+  position: relative;
+  z-index: 4;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  /* título a ~18% da altura (referência); não acompanha a cabeça para o bloco não descer
+     sobre a perna cruzada. Limitado para (~22rem) terminar acima da mesa em telas baixas. */
+  padding: max(1rem, min(10svh, calc(100svh - var(--desk-h) - 5rem - 22rem))) 0 0;
+  text-align: left;
+}
+
+#home .hero-copy .hero-title {
+  margin: 0 0 0.3rem;
+  font-size: clamp(2.6rem, 5.2vw, 4.8rem);
+  line-height: 1.05;
+  text-align: left;
+}
+
+/* Profissão em branco, menor, com uma linha dourada abaixo */
+#home .hero-copy .hero-subtitle {
+  margin: 0 0 0.9rem;
+  max-width: none;
+  font-family: var(--font-body);
+  font-size: clamp(1.4rem, 3vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+  text-transform: none;
+  text-align: left;
+  color: var(--text);
+  -webkit-text-fill-color: currentColor;
+}
+
+#home .hero-copy .hero-subtitle::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin-top: 0.85rem;
+  border-radius: 2px;
+  background: var(--gold);
+}
+
+#home .hero-copy .hero-value {
+  margin: 0.9rem 0 1.5rem;
+  max-width: 46ch;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  font-size: clamp(1.02rem, 1.6vw, 1.35rem);
+  line-height: 1.55;
+  text-align: left;
+  color: color-mix(in oklab, var(--text) 82%, var(--text-soft) 18%);
+}
+
+#home .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.hero-btn,
+.hero-btn:visited {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.hero-btn .cgs-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.hero-btn--primary,
+.hero-btn--primary:visited {
+  background: linear-gradient(135deg, #e9c45c 0%, var(--gold) 100%);
+  color: #14181f;
+  box-shadow: 0 8px 22px rgba(193, 154, 58, 0.3);
+}
+
+.hero-btn--ghost,
+.hero-btn--ghost:visited {
+  border: 1.5px solid color-mix(in oklab, var(--text) 55%, transparent);
+  background: transparent;
+  color: var(--text);
+}
+
+.hero-btn:hover {
+  transform: translateY(-2px);
+}
+
+.hero-btn:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Ícones sociais menores, para não competir com os botões */
+#home .hero-copy .hero-social-row {
+  justify-content: flex-start;
+  width: auto;
+  margin: 0;
+}
+
+#home .hero-copy .social-icon img {
+  width: 34px;
+  height: 34px;
+}
+
+/* Fundo novo (escritório com mesa e notebook) só no tema escuro; no claro segue o fundo claro.
+   Ancorado embaixo; os cristais flutuantes saem para limpar a cena. */
+:root:not([data-theme="light"]) #home .hero-photo-layer {
+  /* cópia do fundo sem o notebook original: o notebook agora é uma imagem separada (.hero-notebook) */
+  background-image: url("../images/hero-escritorio-sem-notebook.webp");
+  background-position: center bottom;
+}
+
+:root:not([data-theme="light"]) #home .hero-ornament-fore {
+  display: none;
+}
+
+/* Celular/tablet: a mesa da frente fica sob a foto, então a mesa do próprio fundo sai de vista
+   (fundo ampliado e ancorado no topo) para não parecerem duas mesas */
+@media (max-width: 900px) {
+  :root:not([data-theme="light"]) #home .hero-photo-layer {
+    background-size: auto 130%;
+    background-position: 25% top;
+  }
+}
+
+/* ===== Cabeçalho da home: marca à esquerda, links à direita (desktop) ===== */
+.nav-brand {
+  display: none;
+}
+
+/* leão antes do nome; em em para acompanhar o tamanho da fonte da marca */
+.nav-brand-logo {
+  width: 1.75em;
+  height: 1.75em;
+  margin-right: 0.45em;
+  vertical-align: middle;
+  filter: drop-shadow(0 2px 6px rgba(212, 180, 71, 0.35));
+}
+
+.nav-brand:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+@media (min-width: 769px) {
+  #home > nav,
+  .courses-page header.banner > nav {
+    margin-top: clamp(0.6rem, 2svh, 1.1rem);
+    gap: 1.5rem;
+    width: min(1180px, 92vw);
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0.4rem 0.65rem 0.4rem 1.4rem;
+    border: 1px solid color-mix(in oklab, var(--gold) 28%, var(--border) 72%);
+    border-radius: 0.9rem;
+    background: var(--topbar-bg);
+    backdrop-filter: blur(8px) saturate(120%);
+    box-sizing: border-box;
+  }
+
+  #home .nav-brand,
+  .courses-page header.banner .nav-brand {
+    display: inline-block;
+    flex: none;
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--gold);
+  }
+
+  #home .navegacao,
+  .courses-page header.banner .navegacao {
+    position: static;
+    justify-content: flex-end;
+    width: auto;
+    flex: 1 1 auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Telas médias (769–1100px): menu compacto para marca + 6 links + tema caberem numa linha */
+@media (min-width: 769px) and (max-width: 1100px) {
+  #home > nav {
+    gap: 0.9rem;
+    padding-left: 1rem;
+  }
+
+  #home .nav-brand {
+    font-size: 0.95rem;
+  }
+
+  #home .navegacao {
+    column-gap: 0.85rem;
+  }
+
+  #home .navegacao_link {
+    font-size: 0.74rem;
+    letter-spacing: 0.04rem;
+  }
+
+  /* botão de tema só com o ícone (o texto continua no aria-label do botão) */
+  #home .theme-toggle #theme-label {
+    display: inline-block;
+    width: 1.2em;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 900px) {
+  #home .nav-brand {
+    display: none;
+  }
+}
+
+/* O indicador de rolagem ficaria em cima da mesa; o link "Sobre mim" do menu já leva à seção */
+@media (min-width: 901px) {
+  #home .scroll-cue {
+    display: none;
+  }
+}
+
+/* Desktop: botões e ícones na escala da referência */
+@media (min-width: 1101px) {
+  #home .hero-actions .hero-btn {
+    min-height: 52px;
+    padding: 0.85rem 1.8rem;
+    font-size: 1.05rem;
+  }
+
+  #home .hero-copy .social-icon img {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* Notebook pequeno (901–1100px): a foto é limitada pela largura, então o texto fica um pouco
+   menor e sobe, para terminar acima da mesa */
+@media (min-width: 901px) and (max-width: 1100px) {
+  #home .hero-copy {
+    padding-top: min(12svh, max(1rem, calc(100svh - var(--desk-h) - 0.42 * var(--photo-h) - 6rem)));
+  }
+
+  #home .hero-copy .hero-title {
+    font-size: clamp(2.4rem, 4.2vw, 3rem);
+  }
+
+  #home .hero-copy .hero-subtitle {
+    font-size: 1.4rem;
+  }
+
+  #home .hero-copy .hero-value {
+    margin: 0.7rem 0 1.1rem;
+    font-size: 1rem;
+  }
+}
+
+/* Celular/tablet: uma coluna; o palco tem altura própria com a mesa na base dele */
+@media (max-width: 900px) {
+  #home .hero-layout {
+    --layout-w: min(560px, 92vw);
+    /* faixa larga como na referência mobile: ~0,63 da largura, mesa fina na base */
+    --stage-h: clamp(210px, calc(var(--layout-w) * 0.63), 350px);
+    --desk-h: calc(var(--stage-h) * 0.14);
+    --photo-h: calc(var(--stage-h) * 1.95);
+    grid-template-columns: minmax(0, 1fr);
+    /* empilha do topo: sem isso a sobra de altura da capa vira buracos entre imagem e texto */
+    align-content: start;
+    padding-top: 0.9rem;
+    padding-bottom: 2.5rem;
+    text-align: center;
+  }
+
+  #home .hero-stage {
+    height: var(--stage-h);
+    /* corta só embaixo: o que passa da mesa (base da cadeira, pés) não invade o texto,
+       mas a mesa continua ocupando a largura da tela pelas laterais */
+    clip-path: inset(-100vh -100vw 0 -100vw);
+  }
+
+  /* foto grande à esquerda; tampo a 42% da foto (pés atrás da mesa) e cabeça perto do topo */
+  #home .hero-visual-photo {
+    left: -6%;
+    bottom: calc(var(--desk-h) - 0.58 * var(--photo-h));
+    height: var(--photo-h);
+  }
+
+  /* mesa centrada no palco (que fica no meio da tela) e mais larga que a tela: o recuo lateral
+     da capa não deixa falta de mesa na esquerda; o excesso é cortado pela capa */
+  #home .hero-desk {
+    left: 50%;
+    width: 110vw;
+    margin-left: -55vw;
+  }
+
+  /* notebook à direita, atrás do cartão; cartão à direita da foto, apoiado na mesa */
+  #home .hero-notebook {
+    left: 56%;
+    bottom: calc(var(--desk-h) * 0.45);
+    width: 50%;
+  }
+
+  #home .hero-visual-card {
+    z-index: 4;
+    left: auto;
+    right: 4%;
+    bottom: calc(var(--desk-h) * 0.55);
+    width: 27%;
+  }
+
+  #home .hero-copy {
+    align-items: center;
+    padding: 1.5rem 0 0;
+    text-align: center;
+  }
+
+  #home .hero-copy .hero-title,
+  #home .hero-copy .hero-subtitle,
+  #home .hero-copy .hero-value {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+
+  #home .hero-copy .hero-title {
+    font-size: clamp(2rem, 9vw, 2.8rem);
+  }
+
+  #home .hero-copy .hero-subtitle {
+    font-size: clamp(1.2rem, 5vw, 1.5rem);
+  }
+
+  #home .hero-copy .hero-subtitle::after {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+
+  #home .hero-actions {
+    justify-content: center;
+  }
+
+  #home .hero-copy .hero-social-row {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  #home .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  #home .hero-actions .hero-btn {
+    width: 100%;
+  }
+}
+
+/* ====== Sobre mim: foto de pé + três blocos + indicadores ======
+   Classes novas (about-*) para não disputar com as regras antigas do celular (com !important);
+   .container-sobre, .stats e .stat-number continuam por causa das animações em script.js. */
+#sobre .container-sobre {
+  width: min(1100px, 92%) !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+}
+
+#sobre .about-card {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem clamp(1.5rem, 4vw, 2.75rem);
+  width: 100%;
+}
+
+#sobre .about-photo {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 320px;
+  margin: 0;
+  padding: 1rem 1rem 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--gold) 42%, var(--border) 58%);
+  border-radius: 1rem;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 35%, color-mix(in oklab, var(--primary) 30%, transparent), transparent 75%),
+    color-mix(in oklab, var(--card) 85%, transparent);
+}
+
+#sobre .about-photo img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 330px;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.45));
+}
+
+#sobre .about-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+#sobre .about-block {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: start;
+  gap: 0.9rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid color-mix(in oklab, var(--gold) 22%, transparent);
+}
+
+#sobre .about-block:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+#sobre .about-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid color-mix(in oklab, var(--gold) 45%, transparent);
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--gold) 10%, transparent);
+  color: var(--gold);
+}
+
+#sobre .about-icon .cgs-icon {
+  width: 22px;
+  height: 22px;
+}
+
+#sobre .about-block h3 {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-align: left;
+  text-transform: none;
+  color: var(--gold);
+}
+
+#sobre .about-block p {
+  max-width: none;
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  text-align: left;
+  color: var(--text-soft);
+}
+
+#sobre .about-block strong {
+  color: var(--text);
+}
+
+#sobre .stats.about-stats {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 0.9rem !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 1.5rem 0 0 !important;
+  padding: 0 !important;
+  place-items: stretch !important; /* regra antiga do celular centralizava e encolhia os cards */
+}
+
+#sobre .about-stats .stat-item {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  padding: 1rem 0.6rem !important;
+  border: 1px solid color-mix(in oklab, var(--gold) 35%, var(--border) 65%);
+  border-radius: 0.9rem !important;
+  background: color-mix(in oklab, var(--card) 85%, transparent);
+}
+
+#sobre .about-stats .stat-number {
+  font-size: clamp(1.8rem, 4vw, 2.6rem) !important;
+  color: var(--gold);
+}
+
+#sobre .about-stats .stat-label {
+  font-size: 0.9rem !important;
+  letter-spacing: 0.02em !important;
+  text-transform: none !important;
+  white-space: normal !important;
+}
+
+@media (max-width: 760px) {
+  #sobre .about-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #sobre .about-photo {
+    justify-self: center;
+    width: min(260px, 100%);
+    min-height: 0;
+  }
+
+  #sobre .about-photo img {
+    height: 270px;
+  }
+
+  #sobre .about-stats .stat-item {
+    padding: 0.85rem 0.4rem !important;
+  }
+
+  #sobre .about-stats .stat-label {
+    font-size: 0.8rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-btn {
+    transition: none;
+  }
+
+  .hero-btn:hover {
+    transform: none;
+  }
+}
+
+/* O reset.css não é carregado pelas páginas: sem isto o body fica com a margem padrão de 8px
+   (moldura escura em volta da capa e 8px de rolagem horizontal) */
+body {
+  margin: 0;
+}
+
+/* ====== Capa: dourado no tom do leão do cartão (tema escuro) ======
+   Medido na arte do cartão: âmbar #CB7A11 -> dourado #EDB23F -> brilho #FFE9A6.
+   No tema claro segue o dourado escuro do site, que tem contraste com o fundo claro. */
+:root:not([data-theme="light"]) .courses-page header.banner > nav {
+  --lion-gold: #edb23f;
+}
+
+:root:not([data-theme="light"]) #home {
+  --lion-gold: #edb23f;
+  --lion-gold-gradient: linear-gradient(180deg, #ffe9a6 0%, #f2bf4c 48%, #cb7a11 100%);
+}
+
+/* Nome com degradê metálico; o brilho vira drop-shadow (text-shadow cobriria o degradê).
+   O degradê vai nas letras (.split-char, criadas pela animação) ou no h1 quando ele não é
+   dividido (movimento reduzido); nunca nos dois, senão o recorte do h1 empilha as letras. */
+:root:not([data-theme="light"]) #home .hero-copy .hero-title:not(.split-title),
+:root:not([data-theme="light"]) #home .hero-copy .hero-title .split-char {
+  background: var(--lion-gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+
+:root:not([data-theme="light"]) #home .hero-copy .hero-title.split-title {
+  background: none;
+  text-shadow: none;
+}
+
+:root:not([data-theme="light"]) #home .hero-copy .hero-title {
+  filter: drop-shadow(0 2px 12px rgba(203, 122, 17, 0.35));
+}
+
+/* o efeito glitch usa cópias do texto em ::before/::after: mantém a cor própria delas */
+:root:not([data-theme="light"]) #home .hero-copy .hero-title::before,
+:root:not([data-theme="light"]) #home .hero-copy .hero-title::after {
+  -webkit-text-fill-color: currentColor;
+}
+
+:root:not([data-theme="light"]) #home .hero-copy .hero-subtitle::after {
+  background: linear-gradient(90deg, #ffe39a 0%, var(--lion-gold) 55%, #cb7a11 100%);
+}
+
+:root:not([data-theme="light"]) #home .nav-brand,
+:root:not([data-theme="light"]) .courses-page header.banner .nav-brand {
+  color: var(--lion-gold);
+}
+
+:root:not([data-theme="light"]) #home .hero-btn--primary,
+:root:not([data-theme="light"]) #home .hero-btn--primary:visited {
+  background: linear-gradient(135deg, #ffe39a 0%, var(--lion-gold) 45%, #cb7a11 100%);
+  color: #1a1206;
+  box-shadow: 0 8px 24px rgba(237, 178, 63, 0.35);
+}
+
+/* Ícones sociais (PNG pretos recoloridos por filtro): cadeias calculadas para #EDB23F e #FFD36E */
+:root:not([data-theme="light"]) #home .social-icon img {
+  filter: brightness(0) saturate(100%) invert(29%) sepia(5%) saturate(5416%) hue-rotate(0deg) brightness(258%) contrast(86%) drop-shadow(0 0 10px rgba(237, 178, 63, 0.5));
+}
+
+:root:not([data-theme="light"]) #home .social-icon img:hover {
+  filter: brightness(0) saturate(100%) invert(70%) sepia(62%) saturate(295%) hue-rotate(1deg) brightness(101%) contrast(112%) drop-shadow(0 0 14px rgba(255, 211, 110, 0.7));
+}
+
+/* ====== Home no celular (referência mobile): cabeçalho compacto e "Sobre mim" em cards ======
+   Só #home e larguras pequenas; o desktop não é afetado. */
+@media (max-width: 768px) {
+  /* barra: marca à esquerda, tema + menu à direita; acima do conteúdo da capa (z 7) para o
+     menu aberto não ficar atrás da foto */
+  #home > nav,
+  .courses-page header.banner > nav {
+    z-index: 20;
+    width: min(560px, 92vw);
+    margin: 0.6rem auto 0;
+    padding: 0.35rem 0.4rem 0.35rem 1rem !important;
+    border: 1px solid color-mix(in oklab, var(--gold) 30%, var(--border) 70%);
+    border-radius: 0.85rem;
+    background: var(--topbar-bg);
+    box-sizing: border-box;
+  }
+
+  #home .nav-brand,
+  .courses-page header.banner .nav-brand {
+    display: inline-block;
+    order: 0;
+    margin-right: auto;
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--gold);
+  }
+
+  #home .theme-toggle,
+  .courses-page header.banner .theme-toggle {
+    order: 1;
+    width: 2.75rem !important;
+    height: 2.75rem !important;
+    margin: 0 !important;
+  }
+
+  #home .menu-toggle,
+  .courses-page header.banner .menu-toggle {
+    order: 2;
+    width: 2.75rem !important;
+    height: 2.75rem !important;
+  }
+}
+
+@media (max-width: 760px) {
+  /* foto dentro do 1º card, os outros dois embaixo; a lista vira "transparente" para os
+     itens entrarem na mesma grade da foto (role="list" no HTML mantém a semântica) */
+  #sobre .about-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.8rem;
+  }
+
+  #sobre .about-blocks {
+    display: contents;
+  }
+
+  #sobre .about-photo {
+    grid-row: 1;
+    grid-column: 1;
+    z-index: 1;
+    justify-self: start;
+    align-self: center;
+    width: 84px;
+    min-height: 0;
+    height: 104px;
+    margin-left: 0.85rem;
+    padding: 0.35rem 0.35rem 0;
+  }
+
+  /* recorte de rosto e tronco (sem distorcer) para caber no quadro pequeno */
+  #sobre .about-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 6%;
+  }
+
+  #sobre .about-block,
+  #sobre .about-block:last-child {
+    padding: 0.95rem 1rem;
+    border: 1px solid color-mix(in oklab, var(--gold) 30%, var(--border) 70%);
+    border-radius: 0.9rem;
+    background: color-mix(in oklab, var(--card) 85%, transparent);
+  }
+
+  #sobre .about-block:first-child {
+    grid-row: 1;
+    grid-column: 1;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    min-height: 120px;
+    padding-left: calc(84px + 1.7rem);
+  }
+
+  #sobre .about-block:first-child .about-icon {
+    display: none;
+  }
+
+  #sobre .about-block p {
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  /* indicadores numa caixa só, com divisórias, como na referência */
+  #sobre .stats.about-stats {
+    gap: 0 !important;
+    border: 1px solid color-mix(in oklab, var(--gold) 30%, var(--border) 70%);
+    border-radius: 0.9rem;
+    background: color-mix(in oklab, var(--card) 85%, transparent);
+    overflow: hidden;
+  }
+
+  #sobre .about-stats .stat-item {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+  }
+
+  #sobre .about-stats .stat-item + .stat-item {
+    border-left: 1px solid color-mix(in oklab, var(--gold) 25%, var(--border) 75%) !important;
+  }
+}
+
+/* Botões flutuantes compactos na página inicial (mesmo padrão já usado no CodeVerse) */
+@media (max-width: 700px) {
+  body:has(> #home) .cta-contact {
+    left: calc(12px + env(safe-area-inset-left));
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  body:has(> #home) .cta-contact-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  body:has(> #home) .btn-home {
+    right: calc(12px + env(safe-area-inset-right));
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+  }
+}
+
+/* telas muito estreitas: indicadores ficam um abaixo do outro */
+@media (max-width: 340px) {
+  #sobre .stats.about-stats {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  #sobre .about-stats .stat-item + .stat-item {
+    border-left: 0 !important;
+    border-top: 1px solid color-mix(in oklab, var(--gold) 25%, var(--border) 75%) !important;
+  }
+}
+
+/* ====== Movimento e transições suaves (todas as páginas) ======
+   Só opacidade e transform/translate. "translate" (propriedade própria) não briga com os
+   transform: translateY() dos hovers já existentes nem com o GSAP. */
+:root {
+  --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* Cores de botões, links e ícones mudam suave no hover/foco; :where não pesa na especificidade,
+   então qualquer transition já definida continua valendo. Sem transform/opacity aqui: o GSAP
+   anima esses dois nos ícones da capa. */
+:where(a, button, .social-icon img, .navegacao_link) {
+  transition-property: color, background-color, border-color, box-shadow, text-decoration-color, filter;
+  transition-duration: 0.2s;
+  transition-timing-function: ease;
+}
+
+/* Revelação ao rolar (classes postas pelo script.js; sem JS nada fica escondido) */
+.reveal-pending {
+  opacity: 0;
+}
+
+.reveal-in {
+  animation: cgs-reveal 0.5s var(--ease-out-soft) var(--reveal-delay, 0ms) both;
+}
+
+@keyframes cgs-reveal {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* AOS com deslocamentos curtos (o padrão da biblioteca é 100px e zoom de 60%).
+   Seletor duplo vence o do AOS, mas perde para o .aos-animate dele (estado final). */
+[data-aos="fade-up"][data-aos="fade-up"] {
+  transform: translate3d(0, 24px, 0);
+}
+
+[data-aos="fade-left"][data-aos="fade-left"] {
+  transform: translate3d(24px, 0, 0);
+}
+
+[data-aos="fade-right"][data-aos="fade-right"] {
+  transform: translate3d(-24px, 0, 0);
+}
+
+[data-aos="zoom-in-up"][data-aos="zoom-in-up"] {
+  transform: translate3d(0, 24px, 0) scale(0.96);
+}
+
+[data-aos="zoom-in"][data-aos="zoom-in"] {
+  transform: scale(0.96);
+}
+
+/* Troca de tema: só enquanto o script marca a troca (nunca no carregamento) */
+html.theme-fading,
+html.theme-fading *,
+html.theme-fading *::before,
+html.theme-fading *::after {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, fill 0.3s ease, stroke 0.3s ease !important;
+}
+
+/* Cards que ainda não tinham hover: leve elevação e borda dourada (só com mouse) */
+@media (hover: hover) and (pointer: fine) {
+  .cve-feature,
+  .cve-crew-card,
+  .cve-stat {
+    transition: transform 0.25s var(--ease-out-soft), border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .cve-feature:hover,
+  .cve-crew-card:hover,
+  .cve-stat:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in oklab, var(--gold) 55%, var(--cve-border, var(--border)) 45%);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.22), 0 0 18px rgba(193, 154, 58, 0.16);
+  }
+}
+
+/* Toque: retorno breve ao pressionar (celular/tablet) */
+@media (hover: none) {
+  :is(.hero-btn, .link_game, .cve-btn, .codeverse-tab, .codeverse-filter-btn, .codeverse-cta-btn,
+    .codeverse-card-btn--primary, .codeverse-card-btn--ghost, .theme-toggle, .menu-toggle,
+    .social-icon, .navegacao_link, #filter-clear, .footer-contact-link):active {
+    transform: scale(0.96);
+  }
+
+  :is(.video-text-container, .tech-card, .stat-item, .codeverse-card, .galeria_cursos a,
+    .cve-shot a, .cve-feature, .cve-crew-card):active {
+    transform: scale(0.985);
+  }
+}
+
+/* Voltar ao topo: a seta sobe um pouco ao ser acionada */
+.btn-home:active img {
+  transform: translateY(-4px);
+}
+
+/* Menu mobile: abre/fecha com fade curto. Onde o navegador não anima display, abre e fecha
+   na hora, como antes. */
+@media (max-width: 768px) {
+  .navegacao {
+    opacity: 0;
+    translate: 0 -6px;
+    transition: opacity 0.2s ease, translate 0.2s var(--ease-out-soft), display 0.2s allow-discrete !important;
+  }
+
+  .navegacao.active {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .navegacao.active {
+      opacity: 0;
+      translate: 0 -6px;
+    }
+  }
+
+  /* "X" do botão: as linhas do mobile são menores (2px, 0,24rem de vão), então o deslocamento
+     do X padrão (feito para 3px/0,4rem) deixava as linhas desencontradas */
+  .menu-toggle.active .line:nth-child(1) {
+    transform: translateY(calc(0.24rem + 2px)) rotate(45deg);
+  }
+
+  .menu-toggle.active .line:nth-child(3) {
+    transform: translateY(calc(-0.24rem - 2px)) rotate(-45deg);
+  }
+}
+
+/* Cartão holográfico: flutua 4px bem devagar (só desktop; no celular ele fica apoiado na mesa) */
+@media (min-width: 901px) {
+  #home .hero-visual-card {
+    animation: cgs-card-float 7s ease-in-out 3s infinite;
+  }
+}
+
+@keyframes cgs-card-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #home .hero-visual-card,
+  .reveal-in {
+    animation: none;
+  }
+
+  .navegacao {
+    translate: none !important;
+    transition: none !important;
+  }
+
+  .cve-feature:hover,
+  .cve-crew-card:hover,
+  .cve-stat:hover,
+  .btn-home:active img {
+    transform: none;
+  }
+
+  #tech-content .tech-card {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ====== Tema claro: fundo, seções e cards em camadas (só [data-theme="light"]) ======
+   As cores vêm das variáveis do tema claro no topo do arquivo; aqui só se troca o branco fixo
+   das regras antigas por essas variáveis. O tema escuro não é tocado. */
+
+/* Títulos principais em azul-marinho; ícones, indicadores e detalhes seguem dourados */
+[data-theme="light"] .container-sobre > h2,
+[data-theme="light"] #tech-content > h2,
+[data-theme="light"] #projetos > h2,
+[data-theme="light"] .column h2,
+[data-theme="light"] #sobre .about-block h3,
+[data-theme="light"] .project-name {
+  color: var(--heading);
+}
+
+/* Cabeçalho e menu */
+[data-theme="light"] .navegacao_link {
+  color: var(--heading);
+}
+
+[data-theme="light"] .navegacao_link:hover,
+[data-theme="light"] .navegacao_link.active {
+  color: var(--gold);
+}
+
+[data-theme="light"] .theme-toggle,
+[data-theme="light"] .courses-page .theme-toggle {
+  background: var(--card);
+  color: var(--heading);
+}
+
+@media (max-width: 768px) {
+  [data-theme="light"] .navegacao {
+    background: var(--card) !important;
+    box-shadow: 0 18px 34px rgba(24, 52, 77, 0.18), 0 0 0 1px rgba(138, 96, 0, 0.12) inset !important;
+  }
+
+  [data-theme="light"] .navegacao_link {
+    background: var(--surface) !important;
+  }
+
+  [data-theme="light"] .menu-toggle {
+    background: var(--card) !important;
+  }
+}
+
+/* Sobre mim: bloco principal bege, cards e indicadores em branco quente */
+[data-theme="light"] #sobre {
+  background: linear-gradient(160deg, var(--surface) 0%, #efebe3 100%);
+}
+
+[data-theme="light"] #sobre .about-photo {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 35%, rgba(46, 95, 138, 0.14), transparent 75%),
+    var(--card);
+}
+
+[data-theme="light"] #sobre .stat-item {
+  background: var(--card);
+}
+
+@media (max-width: 760px) {
+  [data-theme="light"] #sobre .about-block,
+  [data-theme="light"] #sobre .about-stats {
+    background: var(--card) !important;
+  }
+}
+
+/* Tecnologias: seção bege com brilho dourado; cards claros para os logos */
+[data-theme="light"] #tech-content {
+  background:
+    radial-gradient(circle at 50% -14%, rgba(138, 96, 0, 0.12) 0%, rgba(138, 96, 0, 0) 42%),
+    linear-gradient(130deg, var(--surface) 0%, #efebe3 100%);
+}
+
+[data-theme="light"] #tech-content .tech-card {
+  background: linear-gradient(160deg, #fdfcfa 0%, var(--card) 100%);
+  border-color: color-mix(in oklab, var(--border) 80%, var(--gold) 20%);
+  box-shadow: 0 6px 14px rgba(24, 52, 77, 0.08);
+}
+
+/* Jogos: fundo azul mantido, cards em branco quente (antes cinza) */
+[data-theme="light"] .meus_jogos_container__jogo {
+  background: var(--card);
+}
+
+[data-theme="light"] .meus_jogos_container__jogo h2 {
+  color: var(--heading);
+  -webkit-text-stroke-width: 0;
+}
+
+/* Projetos: cards brancos quentes sobre o fundo azul-acinzentado */
+[data-theme="light"] #projetos {
+  background: linear-gradient(180deg, var(--bg) 0%, #e2e8ee 100%);
+}
+
+[data-theme="light"] .video-text-container {
+  background: var(--card);
+  border-color: color-mix(in oklab, var(--border) 85%, var(--gold) 15%);
+  box-shadow: 0 8px 20px rgba(24, 52, 77, 0.08);
+}
+
+[data-theme="light"] .project-chip {
+  background: var(--surface);
+}
+
+[data-theme="light"] .text-container1 p a,
+[data-theme="light"] .text-container2 p a {
+  color: var(--gold);
+}
+
+/* Cursos: cabeçalho, listas, destaques e filtros nas mesmas camadas */
+[data-theme="light"] header.banner > #tech-content,
+[data-theme="light"] .courses-page header.banner > #tech-content {
+  background: linear-gradient(160deg, var(--surface) 0%, #efebe3 100%);
+}
+
+[data-theme="light"] .courses-page .galeria1 {
+  background: var(--card);
+  border-color: var(--border);
+}
+
+/* as bordas que esmaecem a faixa de logos precisam ter a cor do fundo dela */
+[data-theme="light"] .courses-page .galeria1::before {
+  background: linear-gradient(90deg, var(--card) 0%, transparent 100%);
+}
+
+[data-theme="light"] .courses-page .galeria1::after {
+  background: linear-gradient(270deg, var(--card) 0%, transparent 100%);
+}
+
+/* Logos FAT e Alura são brancos (somem no fundo claro): pintados de azul-marinho #18344D */
+[data-theme="light"] .courses-page .galeria1 img:is([alt="FAT"], [alt="Alura"]) {
+  filter: brightness(0) saturate(100%) invert(49%) sepia(27%) saturate(1967%) hue-rotate(175deg) brightness(28%) contrast(88%);
+}
+
+/* Ada (verde-limão) e Potência Tech (branco + laranja) têm cores da marca feitas para fundo
+   escuro: em vez de repintar, o cartão delas fica azul-marinho e as cores originais se mantêm */
+[data-theme="light"] .courses-page .galeria1 a:has(img:is([alt="Ada Tech"], [alt="Potência Tech"], [alt="IBSEC"])) {
+  background: var(--heading);
+  border-color: color-mix(in oklab, var(--heading) 70%, var(--gold) 30%);
+}
+
+[data-theme="light"] .galeria_cursos a,
+[data-theme="light"] .courses-page .galeria_cursos a,
+[data-theme="light"] .column,
+[data-theme="light"] .courses-featured,
+[data-theme="light"] .filters {
+  background: var(--card);
+  border-color: color-mix(in oklab, var(--border) 85%, var(--gold) 15%);
+}
+
+[data-theme="light"] #filter-clear {
+  background-color: var(--gold);
+  border-color: var(--gold);
+}
+
+/* Rodapé bege com linha dourada discreta no topo */
+[data-theme="light"] .site-footer {
+  background: var(--surface);
+  border-top-color: color-mix(in oklab, var(--border) 70%, var(--gold) 30%);
+}
+
+/* ====== Cursos: faixa de logos das instituições ====== */
+/* Univesp (texto cinza fino) e Escola Virtual Gov / IFRS (imagens com fundo branco próprio):
+   cartão branco nos dois temas e sem o brilho dourado do tema claro, que embaçava o texto */
+.courses-page .galeria1 a:has(img:is([alt="Univesp"], [alt="Escola Virtual Gov"], [alt="IFRS"])) {
+  background: #fff;
+}
+
+.courses-page .galeria1 img:is([alt="Univesp"], [alt="Escola Virtual Gov"], [alt="IFRS"]) {
+  filter: none;
+}
+
+/* O SVG da Alura não declara tamanho próprio; sem a proporção ele some (0x0) no celular */
+.courses-page .galeria1 img[alt="Alura"] {
+  aspect-ratio: 106 / 32;
+  height: 35px;
+  width: auto;
+}
+
+/* Desktop: mesma largura da caixa de filtros (seção de certificados: min(1580px, 96%) menos 1rem de cada lado) */
+@media (min-width: 769px) {
+  .courses-page .galeria1 {
+    box-sizing: border-box;
+    width: calc(min(1580px, 96%) - 2rem);
+  }
+}

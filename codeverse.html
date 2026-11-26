@@ -6,18 +6,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- SEO Meta Tags -->
-  <meta name="description" content="CodeVerse - série de artigos semanais de Carlos Garcia sobre Python e desenvolvimento, publicados no LinkedIn ao longo de 2025 e 2026.">
-  <meta name="keywords" content="codeverse, codeverse python, artigos python, carlos garcia, jarvis python, aprendizado python, linkedin artigos dev">
+  <meta name="description" content="CodeVerse.edu: plataforma educativa gratuita com jogos de Português, Matemática, Inglês, Ciências e mais para crianças do 1º ao 6º ano, com acompanhamento do professor. E a série CodeVerse de artigos de Carlos Garcia sobre Python e desenvolvimento.">
+  <meta name="keywords" content="codeverse, codeverse.edu, jogos educativos, alfabetização, plataforma educativa gratuita, codeverse python, artigos python, carlos garcia, jarvis python, aprendizado python, linkedin artigos dev">
   <meta name="author" content="Carlos Garcia">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://carlos-cgs.github.io/CGS/codeverse.html">
+  <link rel="canonical" href="https://carlos-cgs.github.io/codeverse.html">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://carlos-cgs.github.io/CGS/codeverse.html">
-  <meta property="og:title" content="CodeVerse | Carlos-CGS">
-  <meta property="og:description" content="Série de artigos semanais sobre Python e desenvolvimento, publicados no LinkedIn.">
-  <meta property="og:image" content="https://carlos-cgs.github.io/CGS/assets/images/capa_codeverse2025.webp">
+  <meta property="og:url" content="https://carlos-cgs.github.io/codeverse.html">
+  <meta property="og:title" content="CodeVerse.edu e CodeVerse | Carlos-CGS">
+  <meta property="og:description" content="CodeVerse.edu: jogos educativos gratuitos para crianças do 1º ao 6º ano aprenderem brincando, com acompanhamento do professor.">
+  <meta property="og:image" content="https://carlos-cgs.github.io/assets/images/og-codeverse-edu.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Carlos-CGS">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
 
   <!-- Preconnect -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,16 +30,19 @@
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="assets/css/styles.css">
-  <link rel="shortcut icon" href="./assets/images/favicon1.png" type="image/x-icon">
+  <link rel="icon" href="assets/images/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="assets/images/favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
   <meta name="theme-color" content="#31A8DD">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <noscript><style>[data-aos]{opacity:1!important;transform:none!important}</style></noscript>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
-  <title>CodeVerse | Carlos-CGS</title>
+  <title>CodeVerse.edu: jogos educativos gratuitos | CodeVerse | Carlos-CGS</title>
 </head>
-<body class="courses-page codeverse-page">
+<body class="courses-page codeverse-page is-codeverse-edu">
   <a href="#codeverse-content" class="skip-link">Pular para os artigos</a>
   <div id="progress-bar" role="progressbar" aria-label="Progresso de leitura" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
 
@@ -47,6 +55,7 @@
           <span class="line"></span>
         </span>
       </button>
+      <a href="index.html#home" class="nav-brand"><img class="nav-brand-logo" src="assets/images/logo.webp" width="32" height="32" alt="">Carlos-CGS</a>
       <ul class="navegacao" id="menu-items">
         <li>
           <a href="index.html#home" class="navegacao_link">Home</a>
@@ -65,14 +74,179 @@
     <section class="codeverse-hero">
       <h1 class="codeverse-hero-title">CodeVerse</h1>
       <div class="codeverse-tabs" role="tablist" aria-label="Selecione a temporada do CodeVerse">
-        <button type="button" class="codeverse-tab" data-year="2025" role="tab" aria-selected="true">CodeVerse Python 2025</button>
+        <button type="button" class="codeverse-tab is-active" data-year="edu" role="tab" aria-selected="true">CodeVerse.edu</button>
+        <button type="button" class="codeverse-tab" data-year="2025" role="tab" aria-selected="false" aria-label="CodeVerse Python 2025"><span class="codeverse-tab-prefix">CodeVerse </span>Python 2025</button>
         <button type="button" class="codeverse-tab" data-year="2026" role="tab" aria-selected="false">CodeVerse 2026</button>
       </div>
     </section>
   </header>
 
   <main id="codeverse-content">
-    <section class="codeverse-intro" data-aos="fade-up" data-aos-duration="800">
+    <!-- CodeVerse.edu: conteúdo estático (bom para SEO); aparece com a aba CodeVerse.edu ativa -->
+    <section id="codeverse-edu" class="cve" aria-label="CodeVerse.edu">
+      <!-- Apresentação principal da aba CodeVerse.edu -->
+      <div class="cve-intro">
+        <div class="cve-intro-copy">
+          <h2 class="cve-intro-title">Aprender pode ser uma <span>grande aventura</span></h2>
+          <p class="cve-intro-text">Jogos educativos para crianças do 1º ao 6º ano.</p>
+          <div class="cve-intro-actions">
+            <a class="cve-btn cve-btn--primary" href="https://codeverse.freedev.app" target="_blank" rel="noopener noreferrer"><svg class="cve-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor"/></svg>Testar a plataforma</a>
+            <a class="cve-btn cve-btn--outline" href="#cve-sobre"><svg class="cve-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Conhecer o projeto</a>
+          </div>
+        </div>
+        <img class="cve-intro-logo" src="assets/images/codeverse-edu/logo.webp" width="640" height="626" alt="Logo do CodeVerse.edu: um planeta azul sorridente com um anel em forma de lápis" fetchpriority="high">
+      </div>
+
+      <article id="cve-sobre" class="cve-card cve-about" aria-labelledby="cve-sobre-title">
+        <div class="cve-about-head">
+          <span class="cve-about-icon" aria-hidden="true">
+            <svg class="cve-about-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" fill="currentColor"/></svg>
+            <svg class="cve-about-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+          </span>
+          <h2 id="cve-sobre-title" class="cve-title">Sobre o projeto</h2>
+        </div>
+        <div class="cve-about-text">
+            <p>O <strong>CodeVerse.edu</strong> é uma plataforma educativa gratuita que transforma exercícios escolares em pequenas aventuras, com personagens, jogos, desafios e recompensas.</p>
+            <p>Foi criada para crianças do <strong>1º ao 6º ano</strong> praticarem Português, Matemática, Inglês, Ciências, Geografia, História, Tecnologia, Arte e Convivência, reforçando o que aprendem na escola.</p>
+            <p>A ideia nasceu em casa, ajudando minhas filhas nas atividades escolares: quando o exercício virava brincadeira, a participação mudava completamente. É como um caderno de atividades que ganhou vida.</p>
+            <p>O <strong>professor continua no centro</strong>: ele organiza as turmas, escolhe e valida as atividades e acompanha os resultados. A IA ajuda a construir a ferramenta, mas a decisão sobre o que chega às crianças é sempre de uma pessoa responsável.</p>
+        </div>
+      </article>
+
+      <section class="cve-app" aria-labelledby="cve-app-title">
+        <h2 id="cve-app-title" class="cve-title cve-title--center">Veja o app funcionando</h2>
+        <div class="cve-app-grid">
+          <figure class="cve-shot cve-shot--wide">
+            <a href="assets/images/codeverse-edu/app-painel.webp" target="_blank" rel="noopener" aria-label="Ampliar: Painel do responsável: escolha quem acompanhar e inicie as atividades.">
+              <img src="assets/images/codeverse-edu/app-painel.webp" width="1375" height="620" alt="Painel do responsável no CodeVerse.edu com duas crianças cadastradas, cada uma com atividades disponíveis e botões Acompanhar e Iniciar atividades" loading="lazy">
+            </a>
+            <figcaption>Painel do responsável: escolha quem acompanhar e inicie as atividades.</figcaption>
+          </figure>
+          <figure class="cve-shot cve-shot--phone">
+            <a href="assets/images/codeverse-edu/app-missoes.webp" target="_blank" rel="noopener" aria-label="Ampliar: Missões por matéria, com o progresso de cada atividade.">
+              <img src="assets/images/codeverse-edu/app-missoes.webp" width="414" height="692" alt="Lista de missões de Português com o progresso de cada atividade" loading="lazy">
+            </a>
+            <figcaption>Missões por matéria, com o progresso de cada atividade.</figcaption>
+          </figure>
+          <figure class="cve-shot cve-shot--phone">
+            <a href="assets/images/codeverse-edu/app-pergunta.webp" target="_blank" rel="noopener" aria-label="Ampliar: Perguntas com ajuda do Py e botão de dica.">
+              <img src="assets/images/codeverse-edu/app-pergunta.webp" width="410" height="700" alt="Pergunta Quantas sílabas tem a palavra SOL, com três opções de resposta, o Py e o botão Pedir dica" loading="lazy">
+            </a>
+            <figcaption>Perguntas com ajuda do Py e botão de dica.</figcaption>
+          </figure>
+          <figure class="cve-shot cve-shot--phone">
+            <a href="assets/images/codeverse-edu/app-monte-palavra.webp" target="_blank" rel="noopener" aria-label="Ampliar: Monte a palavra: letras para organizar a partir da imagem.">
+              <img src="assets/images/codeverse-edu/app-monte-palavra.webp" width="410" height="692" alt="Atividade Monte a palavra: a imagem de uma casa e as letras C, S, A, A para organizar" loading="lazy">
+            </a>
+            <figcaption>Monte a palavra: letras para organizar a partir da imagem.</figcaption>
+          </figure>
+          <figure class="cve-shot cve-shot--phone">
+            <a href="assets/images/codeverse-edu/app-adoleta.webp" target="_blank" rel="noopener" aria-label="Ampliar: Adoleta das frutas: uma palavra do tema para cada letra.">
+              <img src="assets/images/codeverse-edu/app-adoleta.webp" width="409" height="692" alt="Atividade Adoleta das frutas: escrever uma fruta que comece com a letra M, com cronômetro" loading="lazy">
+            </a>
+            <figcaption>Adoleta das frutas: uma palavra do tema para cada letra.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <ul class="cve-stats" aria-label="Indicadores do projeto">
+        <li class="cve-card cve-stat"><svg class="cve-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258A4 4 0 0 0 17.32 5z"/></svg><span><strong>85+</strong> atividades</span></li>
+        <li class="cve-card cve-stat"><svg class="cve-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span><strong>7</strong> personagens</span></li>
+        <li class="cve-card cve-stat"><svg class="cve-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><span><strong>Gratuito</strong><small>para escolas e famílias</small></span></li>
+        <li class="cve-card cve-stat cve-stat--status"><svg class="cve-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg><span><strong>Em testes</strong><small>versão gratuita prevista para o início de 2027</small></span></li>
+      </ul>
+
+      <h2 class="cve-title cve-title--center">Principais recursos</h2>
+      <ul class="cve-features">
+          <li class="cve-card cve-feature">
+            <span class="cve-feature-icon"><svg class="cve-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258A4 4 0 0 0 17.32 5z"/></svg></span>
+            <h3>Atividades e jogos</h3>
+            <p>Mais de 85 atividades com jogos e missões de Português, Matemática, Inglês, Ciências e outras matérias.</p>
+          </li>
+          <li class="cve-card cve-feature">
+            <span class="cve-feature-icon"><svg class="cve-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span>
+            <h3>Área do professor</h3>
+            <p>Turmas, alunos, seleção de atividades e criação de atividades personalizadas.</p>
+            <span class="cve-badge">Trilhas em desenvolvimento</span>
+          </li>
+          <li class="cve-card cve-feature">
+            <span class="cve-feature-icon"><svg class="cve-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <h3>Revisão humana</h3>
+            <p>Nenhuma atividade chega ao aluno sem o professor conferir perguntas, respostas e instruções.</p>
+          </li>
+          <li class="cve-card cve-feature">
+            <span class="cve-feature-icon"><svg class="cve-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+            <h3>Acesso sem e-mail</h3>
+            <p>A criança entra com o código da turma, seu nome e uma senha formada por figuras.</p>
+          </li>
+          <li class="cve-card cve-feature">
+            <span class="cve-feature-icon"><svg class="cve-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span>
+            <h3>Resultados</h3>
+            <p>Atividades concluídas, acertos de primeira, novas tentativas e uso de dicas por aluno.</p>
+          </li>
+          <li class="cve-card cve-feature">
+            <span class="cve-feature-icon"><svg class="cve-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg></span>
+            <h3>Funciona como app</h3>
+            <p>Pode ser adicionado à tela inicial do celular ou tablet. Precisa de internet.</p>
+          </li>
+          <li class="cve-card cve-feature">
+            <span class="cve-feature-icon"><svg class="cve-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></span>
+            <h3>Área da família</h3>
+            <p>Pais e responsáveis cadastram as crianças, escolhem atividades para praticar em casa e acompanham o progresso.</p>
+          </li>
+      </ul>
+
+      <h2 class="cve-title cve-title--center">Conheça a tripulação</h2>
+      <p class="cve-subtitle">Sete personagens acompanham as missões. Na plataforma, cada um tem a sua historinha, em dois estilos de letra e com áudio.</p>
+      <ul class="cve-crew">
+          <li class="cve-card cve-crew-card">
+            <img src="assets/images/codeverse-edu/py.webp" width="146" height="202" alt="" loading="lazy">
+            <h3>Py</h3>
+            <p>Letras e palavras</p>
+          </li>
+          <li class="cve-card cve-crew-card">
+            <img src="assets/images/codeverse-edu/byte.webp" width="146" height="202" alt="" loading="lazy">
+            <h3>Byte</h3>
+            <p>Matemática</p>
+          </li>
+          <li class="cve-card cve-crew-card">
+            <img src="assets/images/codeverse-edu/pixel.webp" width="146" height="202" alt="" loading="lazy">
+            <h3>Pixel</h3>
+            <p>Exploração digital</p>
+          </li>
+          <li class="cve-card cve-crew-card">
+            <img src="assets/images/codeverse-edu/orion.webp" width="146" height="202" alt="" loading="lazy">
+            <h3>Orion</h3>
+            <p>Aventuras e descobertas</p>
+          </li>
+          <li class="cve-card cve-crew-card">
+            <img src="assets/images/codeverse-edu/max.webp" width="146" height="202" alt="" loading="lazy">
+            <h3>Max</h3>
+            <p>Lógica e desafios</p>
+          </li>
+          <li class="cve-card cve-crew-card">
+            <img src="assets/images/codeverse-edu/ruby.webp" width="146" height="202" alt="" loading="lazy">
+            <h3>Ruby</h3>
+            <p>Criatividade e escrita</p>
+          </li>
+          <li class="cve-card cve-crew-card">
+            <img src="assets/images/codeverse-edu/luna.webp" width="146" height="202" alt="" loading="lazy">
+            <h3>Luna</h3>
+            <p>Leitura e histórias</p>
+          </li>
+      </ul>
+      <p class="cve-crew-link"><a href="https://codeverse.freedev.app" target="_blank" rel="noopener noreferrer">Ler as histórias na plataforma <span aria-hidden="true">→</span></a></p>
+
+      <div class="cve-cta">
+        <p>A plataforma já está online para testes. Encontrou algum erro ou tem uma sugestão de atividade? Cada feedback ajuda a deixar o CodeVerse.edu pronto para o lançamento gratuito.</p>
+        <div class="cve-cta-buttons">
+          <a class="cve-btn cve-btn--primary" href="https://codeverse.freedev.app" target="_blank" rel="noopener noreferrer"><svg class="cve-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>Testar plataforma</a>
+          <a class="cve-btn cve-btn--ghost" href="https://www.linkedin.com/in/carlos-cgs/" target="_blank" rel="noopener noreferrer"><svg class="cve-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Enviar sugestão no LinkedIn</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="codeverse-intro" data-aos="fade-up">
       <img id="codeverse-cover" class="codeverse-cover" src="" alt="">
       <div class="codeverse-intro-text">
         <h2 id="codeverse-year-title"></h2>
@@ -96,7 +270,7 @@
       <div id="codeverse-topics-grid" class="codeverse-topics-grid"></div>
     </section>
 
-    <section class="codeverse-code" id="codeverse-code" aria-label="Código em destaque" data-aos="fade-up" data-aos-duration="800">
+    <section class="codeverse-code" id="codeverse-code" aria-label="Código em destaque" data-aos="fade-up">
       <!-- Preenchido via assets/javascript/codeverse.js -->
     </section>
 
@@ -144,12 +318,19 @@
     </section>
   </main>
 
+  <!-- Ampliação das capturas do CodeVerse.edu (aberta por codeverse.js; sem JS o link abre a imagem) -->
+  <dialog id="cve-lightbox" class="cve-lightbox" aria-label="Captura ampliada">
+    <button type="button" class="cve-lightbox-close" aria-label="Fechar imagem ampliada">&times;</button>
+    <img src="" alt="">
+    <p class="cve-lightbox-caption"></p>
+  </dialog>
+
   <footer role="contentinfo" class="site-footer">
     <div class="footer-container">
       <div class="footer-main">
         <div class="footer-col footer-col-brand">
           <a href="index.html#home" class="footer-logo-link" aria-label="Voltar ao início">
-            <img class="footer-logo" src="assets/images/logo.png" alt="Logotipo Carlos-CGS">
+            <img class="footer-logo" src="assets/images/logo.webp" loading="lazy" alt="Logotipo Carlos-CGS">
           </a>
           <p class="footer-slogan">Transformando ideias em código</p>
         </div>
@@ -203,11 +384,6 @@
   </button>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
-  <script defer>
-    window.addEventListener('load', function() {
-      AOS.init();
-    });
-  </script>
   <script src="./assets/javascript/script.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js" defer></script>

@@ -40,7 +40,7 @@ const avatarList = [
 
 // Sons
 const audioClick = new Audio('assets/sounds/click.mp3');
-const audioGameOver = new Audio('assets/sounds/gameover.mp3');
+const audioGameOver = new Audio('assets/sounds/game-over.mp3');
 const audioMusic = new Audio('assets/sounds/music-game.mp3');
 audioMusic.loop = true;
 audioMusic.volume = 0.25;
@@ -254,7 +254,7 @@ function renderFloatingMenuBtn() {
         document.body.appendChild(btn);
     }
     btn.onclick = () => {
-        window.location.href = 'https://carlos-cgs.github.io/CGS/';
+        window.location.href = 'https://carlos-cgs.github.io/';
     };
     btn.style.display = 'flex';
 }
