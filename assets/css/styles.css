@@ -8544,3 +8544,42 @@ html.theme-fading *::after {
     width: calc(min(1580px, 96%) - 2rem);
   }
 }
+
+/* Cursos e CodeVerse (desktop): links do menu centralizados.
+   769–899px: centrados entre a marca e o tema (a grade abaixo não cabe numa linha aqui). */
+@media (min-width: 769px) {
+  .courses-page header.banner .navegacao {
+    justify-content: center;
+  }
+
+  .courses-page header.banner .navegacao_link {
+    white-space: nowrap;
+  }
+}
+
+/* largura mais apertada: botão de tema só com o ícone, como na home (o texto segue no aria-label) */
+@media (min-width: 769px) and (max-width: 899px) {
+  .courses-page header.banner .theme-toggle #theme-label {
+    display: inline-block;
+    width: 1.2em;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+}
+
+/* A partir de 900px: grade com laterais iguais (marca | links | tema) = links no centro real da barra */
+@media (min-width: 900px) {
+  .courses-page header.banner > nav {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  }
+
+  .courses-page header.banner > nav .nav-brand {
+    justify-self: start; /* sem isso a marca estica e o link ocupa a coluna toda */
+  }
+
+  .courses-page header.banner > nav .theme-toggle {
+    justify-self: end;
+  }
+}
